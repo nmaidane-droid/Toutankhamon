@@ -1,6 +1,6 @@
 /* KV62 — service worker
    VERSION : à incrémenter à chaque modification de index.html */
-const VERSION = 'kv62-v11';
+const VERSION = 'kv62-v12';
 
 const SHELL   = VERSION + '-shell';   // coque de l'application
 const MEDIA   = VERSION + '-media';   // photographies Wikimedia

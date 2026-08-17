@@ -164,6 +164,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dots{display:flex;gap:.4rem;justify-content:center;margin:.75rem 0 1.3rem}
 .dots button{width:8px;height:8px;border-radius:50%;background:rgba(200,169,59,.28)}
 .dots button[aria-pressed=true]{background:var(--or);transform:scale(1.35)}
+.hero{touch-action:pan-y}
+.hero img{transition:transform .28s ease, opacity .28s ease;
+  -webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none}
+.hero.slide-l img{transform:translateX(-14%);opacity:.15}
+.hero.slide-r img{transform:translateX(14%);opacity:.15}
 .obj-title{font-family:var(--disp);font-size:clamp(1.5rem,6.5vw,2.1rem);letter-spacing:.07em;
   margin:0 0 .35rem}
 .obj-sub{font-family:var(--body);font-style:italic;color:var(--albatre-dim);font-size:.95rem;margin:0 0 1.2rem}
@@ -485,7 +490,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </header>
   <div class="wrap">
     <div class="hero">
-      <img id="objImg" alt="">
+      <img id="objImg" alt="" draggable="false">
       <span class="zoomhint" data-t="zoom"></span>
     </div>
     <div class="dots" id="objDots"></div>
@@ -629,7 +634,7 @@ const CHAMBERS = [
     cover:'Tutankhamun tomb photographs 3 154.jpg',
     lede:{
       fr:"Première pièce atteinte, le 26 novembre 1922. Carter perce un trou dans la porte scellée, glisse une bougie et distingue un entassement de meubles dorés, de lits d'apparat et de chars démontés. À la question de Carnarvon lui demandant s'il voyait quelque chose, il ne trouve que trois mots : des merveilles.",
-      nl:"De eerste kamer, bereikt op 26 november 1922. Carter maakte een gat in de verzegelde deur, stak er een kaars doorheen en zag een opeenhoping van verguld meubilair, pronkbedden en gedemonteerde strijdwagens. Toen Carnarvon vroeg of hij iets zag, vond hij maar drie woorden: wonderlijke dingen."
+      nl:"De eerste kamer, bereikt op 26 november 1922. Carter boorde een gat in de dichtgemetselde deur en stak er een kaars doorheen. In het flakkerende licht doemden vergulde meubels op, pronkbedden en gedemonteerde strijdwagens, tot tegen het plafond opgestapeld. Carnarvon vroeg of hij iets zag. Carter kreeg er maar drie woorden uit: wonderbaarlijke dingen."
     }
   },
   {
@@ -638,7 +643,7 @@ const CHAMBERS = [
     cover:'King Tutankhamun\u0027s tomb goods curved box DSC 0878 (43891950930).jpg',
     lede:{
       fr:"Un cagibi de moins de quatre mètres sur deux, atteint par un trou percé dans la paroi de l'antichambre. Les pilleurs de l'Antiquité y ont tout renversé : plus de deux mille objets empilés dans le désordre, huiles, vins, jeux, vêtements, armes. Quatre plateaux de senet y dormaient sous les décombres. Carter mit trois saisons à la vider.",
-      nl:"Een berghok van nog geen vier bij twee meter, bereikbaar via een gat in de wand van de voorkamer. Grafrovers uit de oudheid hadden alles omgegooid: ruim tweeduizend voorwerpen door elkaar — oliën, wijn, spellen, kleding, wapens. Vier senet-borden lagen er onder het puin. Carter had drie seizoenen nodig om de kamer leeg te halen."
+      nl:"Een berghok van amper 4 bij 2 meter, bereikbaar door een gat in de wand van de voorkamer. Grafrovers hadden er in de oudheid alles ondersteboven gehaald. Ruim 2.000 voorwerpen lagen kriskras door elkaar: oliën, wijn, spellen, kleding, wapens. Onder het puin doken vier senetborden op. Carter had drie opgravingsseizoenen nodig om de kamer leeg te halen."
     }
   },
   {
@@ -647,7 +652,7 @@ const CHAMBERS = [
     cover:'The Moment Carter Opens the Shrine.jpg',
     lede:{
       fr:"Ouverte le 16 février 1923. Quatre chapelles dorées emboîtées y occupent presque tout le volume, laissant à peine de quoi se glisser le long des parois. À l'intérieur : le sarcophage de quartzite, puis les trois cercueils, puis le masque. C'est la seule pièce peinte de la tombe : sur le mur nord, le successeur A\u00FF, vêtu de la peau de panthère, accomplit sur la momie le rite de l'ouverture de la bouche.",
-      nl:"Geopend op 16 februari 1923. Vier in elkaar geschoven vergulde schrijnen vulden bijna de hele ruimte; er was nauwelijks plaats om er langs te schuiven. Daarbinnen: de quartsieten sarcofaag, dan de drie kisten, dan het masker. Dit is de enige beschilderde kamer van het graf: op de noordmuur voltrekt opvolger A\u00FF, gekleed in een panterhuid, aan de mummie het ritueel van de mondopening."
+      nl:"Geopend op 16 februari 1923. Vier in elkaar geschoven vergulde schrijnen vulden de ruimte bijna helemaal; langs de wanden bleef amper een halve meter over. Daarbinnen zat de quartsieten sarcofaag, daarin de drie kisten, en daarin het masker. Dit is de enige beschilderde kamer van het graf. Op de noordmuur voltrekt Ay, gehuld in een panterhuid, de mondopening aan de mummie."
     }
   },
   {
@@ -656,7 +661,7 @@ const CHAMBERS = [
     cover:'Anubis-shrine (cropped).jpg',
     lede:{
       fr:"Une petite pièce ouvrant sur la chambre funéraire, gardée par Anubis couché sur son coffre, museau tourné vers l'entrée. Elle abrite la chapelle canope et ses quatre déesses, les barques modèles, les ouchebtis et les cercueils miniatures des viscères.",
-      nl:"Een kleine ruimte naast de grafkamer, bewaakt door Anubis, liggend op zijn schrijn met de snuit naar de ingang. Hier stonden de canopenschrijn met haar vier godinnen, de modelboten, de oesjabti's en de miniatuurkistjes voor de ingewanden."
+      nl:"Een kleine ruimte naast de grafkamer. Anubis bewaakt de ingang, languit op zijn schrijn met de snuit naar de deur. Hier stonden de canopenschrijn met haar vier godinnen, de modelboten, de oesjabti's en de miniatuurkistjes voor de ingewanden."
     }
   }
 ];
@@ -682,7 +687,7 @@ const OBJ = [
        nl:'Hout met goudfolie, zilver, faience, glas en halfedelstenen'},
   desc:{
     fr:"Retrouvé sous l'un des lits rituels, le trône porte au dossier la scène la plus intime de tout le mobilier royal : la reine Ânkhesenamon oint son époux d'un parfum, sous les rayons du disque solaire Aton qui se terminent en petites mains. Les cartouches gravés dessus hésitent encore entre les deux noms du roi, Toutânkhaton et Toutânkhamon — le trône date de la charnière exacte où l'Égypte abandonne l'hérésie amarnienne.",
-    nl:"De troon werd onder een van de rituele bedden teruggevonden. Op de rugleuning staat het intiemste tafereel van het hele koninklijke meubilair: koningin Anchesenamon zalft haar echtgenoot met parfum, onder de stralen van de zonneschijf Aton die in kleine handjes eindigen. De gegraveerde cartouches aarzelen nog tussen de twee namen van de koning, Toetanchaton en Toetanchamon — de troon dateert precies van het kantelpunt waarop Egypte de Amarna-ketterij verliet."
+    nl:"De troon lag onder een van de rituele bedden. Op de rugleuning staat het intiemste tafereel van het hele koninklijke meubilair: koningin Anchesenamon zalft haar man met parfum, onder de stralen van de zonneschijf Aton, die uitlopen in kleine handjes. De gegraveerde cartouches aarzelen nog tussen de twee namen van de koning, Toetanchaton en Toetanchamon. De troon dateert dus precies van het kantelpunt waarop Egypte de Amarna-ketterij achter zich liet."
   },
   mats:['or','bois','argent','gemme'],
   carter:'91', je:'JE 62028',
@@ -699,7 +704,7 @@ const OBJ = [
   sub:{fr:'Bois enduit de résine noire, or, bronze',nl:'Hout met zwarte hars, goud, brons'},
   desc:{
     fr:"Deux statues grandeur nature, peau noircie de résine et parures dorées, se faisaient face de part et d'autre de la porte murée de la chambre funéraire. Elles représentent le ka du roi — son double vital — armé d'une masse et d'un bâton. L'une porte le némès rayé, l'autre la coiffe khat. Pendant trois mois, elles ont monté la garde devant Carter avant qu'il n'ose abattre la cloison.",
-    nl:"Twee levensgrote beelden, met hars zwartgemaakte huid en vergulde sieraden, stonden tegenover elkaar aan weerszijden van de dichtgemetselde deur van de grafkamer. Ze verbeelden de ka van de koning — zijn levensdubbel — gewapend met een knots en een staf. De ene draagt de gestreepte nemes, de andere de chat-hoofddoek. Drie maanden lang hielden ze de wacht voor Carter, tot hij de wand durfde neer te halen."
+    nl:"Twee levensgrote beelden stonden tegenover elkaar, aan weerszijden van de dichtgemetselde deur naar de grafkamer. Hun huid is zwartgemaakt met hars, hun sieraden zijn verguld. Ze verbeelden de ka van de koning, zijn levensdubbel, gewapend met knots en staf. De ene draagt de gestreepte nemes, de andere de chat-hoofddoek. Drie maanden lang hielden ze de wacht voor Carter, tot hij de wand aandurfde."
   },
   mats:['bois','or'],
   carter:'22 · 29', je:'JE 60707',
@@ -716,7 +721,7 @@ const OBJ = [
   sub:{fr:'Bois stuqué et peint',nl:'Hout met gips en beschildering'},
   desc:{
     fr:"Carter le tenait pour l'un des plus grands chefs-d'œuvre de la peinture égyptienne. Sur les grands côtés, le roi lance son char contre les Nubiens puis contre les Syriens ; sur les couvercles, il chasse le lion et l'autruche. Les figures sont peintes à une finesse de miniature — certains chevaux mesurent moins d'un centimètre. À l'intérieur, on trouva des sandales, des vêtements d'enfant et un appuie-tête.",
-    nl:"Carter beschouwde dit als een van de grootste meesterwerken van de Egyptische schilderkunst. Op de lange zijden stormt de koning met zijn wagen op de Nubiërs en daarna op de Syriërs af; op de deksels jaagt hij op leeuw en struisvogel. De figuren zijn met miniatuurfijnheid geschilderd — sommige paarden zijn nog geen centimeter groot. Binnenin lagen sandalen, kinderkleding en een hoofdsteun."
+    nl:"Carter noemde dit een van de grootste meesterwerken van de Egyptische schilderkunst. Op de lange zijden jaagt de koning met zijn strijdwagen op de Nubiërs en daarna op de Syriërs; op de deksels op leeuw en struisvogel. Het schilderwerk is zo fijn als een miniatuur: sommige paarden meten nog geen centimeter. Binnenin lagen sandalen, kinderkleding en een hoofdsteun."
   },
   mats:['bois'],
   carter:'21', je:'JE 61467',
@@ -733,7 +738,7 @@ const OBJ = [
   sub:{fr:'Bois cintré, or, cuir, écorce de bouleau',nl:'Gebogen hout, goud, leer, berkenbast'},
   desc:{
     fr:"Six chars accompagnaient le roi : deux de parade richement décorés, un troisième plus léger, trois véhicules de service. Ils avaient été démontés pour franchir le couloir d'accès, essieux sciés, caisses empilées contre le mur. Leur construction est un sommet technique — bois cintré à la vapeur, roues à six rayons, plancher souple en lanières de cuir faisant office de suspension.",
-    nl:"Zes wagens vergezelden de koning: twee rijk versierde praalwagens, een derde lichtere, en drie gebruikswagens. Ze waren gedemonteerd om door de toegangsgang te passen — assen doorgezaagd, bakken tegen de muur opgestapeld. Hun constructie is een technisch hoogtepunt: met stoom gebogen hout, wielen met zes spaken en een verende bodem van gevlochten leren riemen."
+    nl:"Zes wagens gingen mee het graf in: twee rijk versierde praalwagens, een lichtere derde, en drie gebruikswagens. Om ze door de toegangsgang te krijgen waren ze uit elkaar gehaald, de assen doorgezaagd en de bakken tegen de muur gestapeld. Technisch zijn ze een hoogtepunt: met stoom gebogen hout, wielen met zes spaken, en een verende bodem van gevlochten leren riemen."
   },
   mats:['bois','or'],
   carter:'120 · 121 · 122', je:'JE 61989',
@@ -750,7 +755,7 @@ const OBJ = [
   sub:{fr:'Bois doré',nl:'Verguld hout'},
   desc:{
     fr:"Trois lits d'apparat aux flancs zoomorphes occupaient le long mur de l'antichambre, empilés d'objets. Chacun porte une divinité protectrice : la vache céleste Méhet-Ouret, la lionne Mehit, et l'hybride Ammout à tête d'hippopotame. Trop hauts pour un usage domestique, ils servaient au rituel funéraire ; c'est sous eux que le trône fut retrouvé.",
-    nl:"Drie pronkbedden met dierlijke flanken stonden tegen de lange wand van de voorkamer, volgestapeld met voorwerpen. Elk draagt een beschermende godheid: de hemelkoe Mehet-Weret, de leeuwin Mehit en het nijlpaardhybride Ammoet. Te hoog voor huiselijk gebruik, dienden ze voor het dodenritueel; onder een ervan werd de troon gevonden."
+    nl:"Drie pronkbedden met dierlijke flanken stonden tegen de lange wand van de voorkamer, volgestapeld met voorwerpen. Elk bed draagt een beschermgodheid: de hemelkoe Mehet-Weret, de leeuwin Mehit, en Ammoet met haar nijlpaardenkop. Ze zijn te hoog om in te slapen en dienden voor het dodenritueel. Onder een ervan lag de gouden troon."
   },
   mats:['bois','or'],
   carter:'35 · 73 · 137', je:'JE 62013',
@@ -766,7 +771,7 @@ const OBJ = [
   sub:{fr:'Bronze plaqué d\u2019or, verre, cornaline',nl:'Brons met goud, glas, karneool'},
   desc:{
     fr:"Le heqa et le nekhekh, insignes de la royauté, croisés sur la poitrine du roi dans toutes ses représentations. Le manche du fléau est un empilement de perles d'or, de verre bleu et de cornaline enfilées sur une âme de bronze. Deux jeux furent retrouvés, l'un aux dimensions d'un enfant : Toutânkhamon accéda au trône vers neuf ans.",
-    nl:"De heka en de nechech, tekenen van het koningschap, gekruist op de borst van de koning in al zijn afbeeldingen. De steel van de vlegel is een aaneenschakeling van kralen van goud, blauw glas en karneool op een bronzen kern. Er werden twee stellen gevonden, waarvan één op kindermaat: Toetanchamon besteeg de troon rond zijn negende."
+    nl:"De heka en de nechech, de tekenen van het koningschap, liggen op elke afbeelding gekruist op de borst van de koning. De steel van de vlegel bestaat uit kralen van goud, blauw glas en karneool, geregen om een bronzen kern. Er werden twee stellen gevonden. Eén stel heeft kindermaat: Toetanchamon besteeg de troon rond zijn negende."
   },
   mats:['or','gemme'],
   carter:'269h', je:'JE 61759',
@@ -781,7 +786,7 @@ const OBJ = [
   sub:{fr:'Sistre de bronze, trompettes d\u2019argent et de bronze',nl:'Bronzen sistrum, trompetten van zilver en brons'},
   desc:{
     fr:"Deux sistres de bronze, crécelles sacrées d'Hathor dont le cliquetis écartait le chaos, et surtout deux trompettes : l'une d'argent trouvée dans la chambre funéraire, l'autre de bronze rangée dans un coffre de l'antichambre parmi les armes. Ce sont les plus anciennes trompettes jouables au monde. La BBC les fit sonner en 1939 devant des millions d'auditeurs ; l'opération en fêla une.",
-    nl:"Twee bronzen sistrums, heilige ratels van Hathor waarvan het gerinkel de chaos verdreef, en vooral twee trompetten: één van zilver, gevonden in de grafkamer, en één van brons, opgeborgen in een kist in de voorkamer tussen de wapens. Het zijn de oudste bespeelbare trompetten ter wereld. De BBC liet ze in 1939 klinken voor miljoenen luisteraars; daarbij raakte er één beschadigd."
+    nl:"Twee bronzen sistrums, de heilige ratels van Hathor waarvan het gerinkel de chaos verdreef. En vooral twee trompetten: een zilveren uit de grafkamer en een bronzen uit een wapenkist in de voorkamer. Het zijn de oudste bespeelbare trompetten ter wereld. De BBC liet ze in 1939 klinken voor miljoenen luisteraars; daarbij raakte er één beschadigd."
   },
   mats:['argent'],
   carter:'175 · 50gg', je:'JE 62008',
@@ -797,7 +802,7 @@ const OBJ = [
   sub:{fr:'Ébène, ivoire, or, cuir',nl:'Ebbenhout, ivoor, goud, leer'},
   desc:{
     fr:"Une chaise d'enfant à pieds de lion, marquetée d'ivoire sur fond d'ébène, faite pour un roi qui n'avait pas dix ans quand on la lui livra. Le bois d'ébène venait de Nubie, l'ivoire d'éléphant de Syrie ou du Soudan : le mobilier royal se lit comme une carte des routes commerciales de l'Égypte. Les pieds sont chaussés de virolles de bronze doré pour ne pas s'user.",
-    nl:"Een kinderstoel met leeuwenpoten, ingelegd met ivoor op een ondergrond van ebbenhout, gemaakt voor een koning die nog geen tien was toen hij hem kreeg. Het ebbenhout kwam uit Nubië, het olifantsivoor uit Syrië of Soedan: het koninklijke meubilair leest als een kaart van de Egyptische handelsroutes. De poten zijn beslagen met vergulde bronzen ringen om slijtage te voorkomen."
+    nl:"Een kinderstoel met leeuwenpoten, ingelegd met ivoor op ebbenhout, gemaakt voor een koning die nog geen tien was toen hij hem kreeg. Het ebbenhout kwam uit Nubië, het olifantsivoor uit Syrië of Soedan. Koninklijk meubilair leest zo als een kaart van de Egyptische handelsroutes. De poten dragen ringen van verguld brons tegen slijtage."
   },
   mats:['bois','or'],
   carter:'351', je:'JE 62033',
@@ -812,7 +817,7 @@ const OBJ = [
   sub:{fr:'Albâtre calcite, or, ivoire',nl:'Calciet-albast, goud, ivoor'},
   desc:{
     fr:"Un vase à parfum surmonté d'une lionne couronnée, langue d'ivoire rouge sortie, une patte posée sur le hiéroglyphe de la protection. On ignore s'il figure Bastet ou Sekhmet. Les onguents contenus dans ces vases — mélanges de graisse animale et de résines odorantes — étaient encore identifiables en 1922 : c'est pour eux, et non pour l'or, que les pilleurs de l'Antiquité étaient revenus.",
-    nl:"Een parfumvaas bekroond door een gekroonde leeuwin, met uitgestoken tong van rood ivoor en één poot op het hiëroglief voor bescherming. Of het Bastet of Sechmet voorstelt, is onzeker. De zalven in deze vazen — mengsels van dierlijk vet en geurige harsen — waren in 1922 nog herkenbaar: daarvoor, en niet voor het goud, waren de rovers in de oudheid teruggekomen."
+    nl:"Een parfumvaas met bovenop een gekroonde leeuwin, de tong van rood ivoor uitgestoken, één poot op het hiëroglief voor bescherming. Of het Bastet of Sechmet voorstelt, weten we niet. De zalven in dit soort vazen bestonden uit dierlijk vet en geurige harsen. In 1922 waren ze nog herkenbaar, en dáárvoor waren de rovers in de oudheid teruggekomen, niet voor het goud."
   },
   mats:['albatre','or'],
   carter:'211', je:'JE 62114',
@@ -827,7 +832,7 @@ const OBJ = [
   sub:{fr:'Bois, ivoire, or',nl:'Hout, ivoor, goud'},
   desc:{
     fr:"Des dizaines de bâtons courbes étaient rangés dans l'annexe. Contrairement au boomerang australien, ils ne reviennent pas : lancés en rase-mottes dans les marais du Delta, ils assommaient les oiseaux d'eau. La chasse au gibier d'eau était le loisir aristocratique par excellence, et son image ornait les tombes depuis l'Ancien Empire. Certains manches sont plaqués d'or et n'ont jamais servi.",
-    nl:"Tientallen gebogen werphouten lagen opgeborgen in de bijkamer. Anders dan de Australische boemerang keren ze niet terug: laag over de moerassen van de Delta geworpen, sloegen ze watervogels neer. De jacht op watervogels was bij uitstek een aristocratisch tijdverdrijf, al sinds het Oude Rijk afgebeeld in graven. Sommige stelen zijn met goud belegd en nooit gebruikt."
+    nl:"Tientallen gebogen werphouten lagen opgeborgen in de bijkamer. Anders dan een Australische boemerang keren ze niet terug. Laag over de moerassen van de Delta geworpen sloegen ze watervogels uit de lucht. Die jacht was bij uitstek een tijdverdrijf voor de elite, al sinds het Oude Rijk in graven afgebeeld. Sommige stelen zijn met goud belegd en nooit gebruikt."
   },
   mats:['bois','or'],
   carter:'375', je:'JE 61645',
@@ -843,7 +848,7 @@ const OBJ = [
   sub:{fr:'Bois doré, argent',nl:'Verguld hout, zilver'},
   desc:{
     fr:"L'étui a la forme du signe ânkh, la vie. Le mot égyptien pour miroir se prononçait ânkh également : l'objet est un jeu de mots rendu en trois dimensions. Le disque réfléchissant, en argent poli, avait disparu — emporté par les pilleurs, qui laissèrent l'étui doré. Le métal blanc valait alors plus cher que l'or en Égypte, faute de gisements.",
-    nl:"Het foedraal heeft de vorm van het anch-teken, het leven. Het Egyptische woord voor spiegel klonk eveneens als anch: het voorwerp is een woordspeling in drie dimensies. De weerspiegelende schijf van gepolijst zilver was verdwenen — meegenomen door de rovers, die het vergulde foedraal lieten liggen. Zilver was in Egypte destijds kostbaarder dan goud, bij gebrek aan vindplaatsen."
+    nl:"Het foedraal heeft de vorm van het anch-teken, het leven. Het Egyptische woord voor spiegel klonk net zo: anch. Het voorwerp is dus een woordspeling in drie dimensies. De spiegelschijf zelf, van gepolijst zilver, was verdwenen. De rovers namen die mee en lieten het vergulde foedraal liggen. Egypte had geen zilvermijnen, en zilver was er kostbaarder dan goud."
   },
   mats:['bois','or','argent'],
   carter:'269b', je:'JE 62349',
@@ -858,7 +863,7 @@ const OBJ = [
   sub:{fr:'Bois, jarres de terre cuite, lin',nl:'Hout, aardewerken kruiken, linnen'},
   desc:{
     fr:"Quarante-huit coffrets ovales contenant des viandes momifiées — oie, canard, bœuf — traitées comme des corps humains, salées au natron et bandelettées. Trente-six jarres à vin portaient une étiquette précisant le millésime, le vignoble et le nom du vigneron : la plus tardive indique l'an 9, dernière année du règne. C'est par elles qu'on date la mort du roi.",
-    nl:"Achtenveertig ovale kistjes met gemummificeerd vlees — gans, eend, rund — behandeld als menselijke lichamen, gezouten met natron en in windsels gewikkeld. Zesendertig wijnkruiken droegen een etiket met jaargang, wijngaard en de naam van de wijnbouwer: de laatste vermeldt jaar 9, het laatste regeringsjaar. Daarmee wordt de dood van de koning gedateerd."
+    nl:"48 ovale kistjes bevatten gemummificeerd vlees: gans, eend, rund. Het was behandeld als een menselijk lichaam, gezouten met natron en in windsels gewikkeld. Op 36 wijnkruiken stond een etiket met jaargang, wijngaard en de naam van de wijnbouwer. De laatste vermeldt jaar 9, het laatste regeringsjaar. Daarmee dateren we de dood van de koning."
   },
   mats:['bois'],
   carter:'Divers', je:'—',
@@ -875,7 +880,7 @@ const OBJ = [
   sub:{fr:'Lin tissé, cuir, or',nl:'Geweven linnen, leer, goud'},
   desc:{
     fr:"Vingt-sept paires de gants — les plus anciens connus — et une centaine de paires de sandales, dont certaines à semelles décorées de captifs ligotés, pour que le roi foule ses ennemis à chaque pas. Les textiles sont la part la plus fragile et la plus négligée du trésor : beaucoup se sont désagrégés au contact de l'air en 1922, avant qu'on sache les traiter.",
-    nl:"Zevenentwintig paar handschoenen — de oudst bekende — en een honderdtal paar sandalen, waarvan sommige met zolen versierd met geboeide gevangenen, zodat de koning zijn vijanden bij elke stap vertrapte. Textiel is het kwetsbaarste en meest verwaarloosde deel van de schat: veel stukken vielen in 1922 bij contact met de lucht uiteen, voordat men wist hoe ze te behandelen."
+    nl:"27 paar handschoenen, de oudste die we kennen, en ruim honderd paar sandalen. Op sommige zolen staan geboeide gevangenen, zodat de koning zijn vijanden bij elke stap vertrapte. Textiel is het kwetsbaarste en meest verwaarloosde deel van de schat. Veel stukken vielen in 1922 uiteen zodra ze lucht kregen, voordat iemand wist hoe je ze moest behandelen."
   },
   mats:['or'],
   carter:'367 · 021', je:'JE 62680',
@@ -892,7 +897,7 @@ const OBJ = [
        nl:'Goud, lapis lazuli, karneool, obsidiaan, turkoois, glaspasta'},
   desc:{
     fr:"Dégagé le 28 octobre 1925, trois ans après la découverte de la tombe. Il mesure 54 centimètres et pèse un peu plus de dix kilos d'or, deux nuances travaillées séparément pour le visage et la coiffe. Les yeux sont d'obsidienne et de quartz, les sourcils et les fards de lapis. Au dos court la formule du Livre des Morts qui protège chaque membre du défunt en l'identifiant à un dieu. La barbe postiche, détachée lors du dégagement, fut recollée maladroitement à l'époxy en 2014 puis restaurée.",
-    nl:"Op 28 oktober 1925 vrijgelegd, drie jaar na de ontdekking van het graf. Het is 54 centimeter hoog en weegt ruim tien kilo goud, in twee tinten die apart bewerkt zijn voor gezicht en hoofddoek. De ogen zijn van obsidiaan en kwarts, de wenkbrauwen en oogomlijning van lapis. Op de achterkant loopt de spreuk uit het Dodenboek die elk lichaamsdeel beschermt door het met een god te vereenzelvigen. De aangezette baard, bij het vrijleggen losgeraakt, werd in 2014 onhandig met epoxy vastgelijmd en daarna gerestaureerd."
+    nl:"Op 28 oktober 1925 vrijgelegd, drie jaar na de ontdekking van het graf. Het masker is 54 cm hoog en weegt ruim 10 kilo goud, in twee tinten die apart bewerkt zijn voor gezicht en hoofddoek. De ogen zijn van obsidiaan en kwarts, de wenkbrauwen en de oogomlijning van lapis. Op de achterkant loopt de spreuk uit het Dodenboek die elk lichaamsdeel beschermt door het met een god te vereenzelvigen. De aangezette baard raakte bij het vrijleggen los. In 2014 lijmde men hem onhandig vast met epoxy; daarna volgde een restauratie."
   },
   mats:['or','gemme'],
   carter:'256a', je:'JE 60672',
@@ -914,7 +919,7 @@ const OBJ = [
   sub:{fr:'Or massif, bois doré, incrustations',nl:'Massief goud, verguld hout, inlegwerk'},
   desc:{
     fr:"Trois cercueils anthropoïdes emboîtés comme des poupées russes. Les deux premiers sont en bois doré incrusté de verre et de pierres ; le troisième, celui qui touche le corps, est en or massif — cent dix kilos, la plus grande masse d'or travaillé qui nous soit parvenue de l'Antiquité. Les onguents versés sur lui lors des funérailles avaient durci en une croûte noire qui colla le roi à son cercueil ; il fallut chauffer l'ensemble pour l'extraire.",
-    nl:"Drie antropoïde kisten, in elkaar geschoven als matroesjka's. De eerste twee zijn van verguld hout met inlegwerk van glas en steen; de derde, die het lichaam raakt, is van massief goud — honderdtien kilo, de grootste ons uit de oudheid overgeleverde massa bewerkt goud. De bij de begrafenis uitgegoten zalven waren tot een zwarte korst uitgehard die de koning aan zijn kist vastkleefde; het geheel moest verwarmd worden om hem eruit te krijgen."
+    nl:"Drie antropoïde kisten, in elkaar geschoven als matroesjka's. De buitenste twee zijn van verguld hout met inlegwerk van glas en steen. De derde, die het lichaam raakt, is van massief goud: 110 kilo, de grootste massa bewerkt goud die uit de oudheid tot ons is gekomen. De zalven die bij de begrafenis over de kist waren uitgegoten, waren uitgehard tot een zwarte korst. Die kleefde de koning aan zijn kist vast, en alles moest verwarmd worden om hem los te krijgen."
   },
   mats:['or','bois','gemme'],
   carter:'253 · 254 · 255', je:'JE 60671',
@@ -930,7 +935,7 @@ const OBJ = [
   sub:{fr:'Bois doré sur stuc, faïence bleue',nl:'Verguld hout op gips, blauwe faience'},
   desc:{
     fr:"Quatre chapelles emboîtées, la plus grande mesurant cinq mètres sur trois — assemblées à l'intérieur même de la chambre, dont elles laissaient à peine soixante centimètres de dégagement contre les murs. Les monteurs antiques les avaient assemblées à l'envers, orientation inversée, signe de la précipitation des funérailles. Leurs parois portent des extraits du Livre des Morts et du Livre de la Vache céleste.",
-    nl:"Vier in elkaar geschoven schrijnen, de grootste vijf bij drie meter — ter plekke in de kamer gemonteerd, waarbij nauwelijks zestig centimeter ruimte langs de wanden overbleef. De antieke monteurs hadden ze verkeerd om geplaatst, met omgekeerde oriëntatie, een teken van de haast waarmee de begrafenis verliep. De wanden dragen passages uit het Dodenboek en het Boek van de Hemelse Koe."
+    nl:"Vier in elkaar geschoven schrijnen; de grootste meet 5 bij 3 meter. Ze zijn ter plekke in de kamer gemonteerd, waarbij langs de wanden amper 60 cm ruimte overbleef. De antieke monteurs zetten ze verkeerd om neer, met omgekeerde oriëntatie: een teken van de haast waarmee de begrafenis verliep. Op de wanden staan passages uit het Dodenboek en uit het Boek van de Hemelse Koe."
   },
   mats:['bois','or','faience'],
   carter:'207 · 237 · 238 · 239', je:'JE 60664',
@@ -947,7 +952,7 @@ const OBJ = [
   sub:{fr:'Quartzite jaune, couvercle de granit rose',nl:'Geel quartsiet, deksel van roze graniet'},
   desc:{
     fr:"Une cuve monolithe de quartzite jaune, deux mètres soixante-quinze de long. Aux quatre angles, Isis, Nephthys, Neith et Selkis déploient leurs bras ailés pour envelopper le corps. Le couvercle ne s'accorde pas : il est de granit rose, teinté pour imiter le quartzite, et il était fendu en deux — brisé pendant la mise en place, réparé au plâtre dans l'urgence. Le roi y repose toujours aujourd'hui.",
-    nl:"Een monolithische kuip van geel quartsiet, twee meter vijfenzeventig lang. Op de vier hoeken spreiden Isis, Nephthys, Neith en Selkis hun gevleugelde armen om het lichaam te omvatten. Het deksel past niet: het is van roze graniet, bijgekleurd om quartsiet na te bootsen, en het was in tweeën gebroken — gescheurd bij het plaatsen en in allerijl met gips hersteld. De koning rust er vandaag nog altijd."
+    nl:"Een monolithische kuip van geel quartsiet, 2,75 meter lang. Op de vier hoeken spreiden Isis, Nephthys, Neith en Selkis hun gevleugelde armen om het lichaam te omvatten. Het deksel hoort er eigenlijk niet bij: het is van roze graniet, bijgekleurd om quartsiet na te bootsen. Bij het plaatsen scheurde het in tweeën, en men herstelde het in allerijl met gips. De koning ligt er vandaag nog altijd in."
   },
   mats:['pierre'],
   carter:'240', je:'JE 60499',
@@ -963,7 +968,7 @@ const OBJ = [
   sub:{fr:'Fer météoritique, or, cristal de roche',nl:'Meteoorijzer, goud, bergkristal'},
   desc:{
     fr:"Glissé dans les bandelettes de la momie, contre la cuisse droite. Sa lame n'a pas rouillé en trois mille trois cents ans : l'analyse par fluorescence X a montré en 2016 une teneur en nickel et en cobalt caractéristique du fer météoritique. À une époque où l'Égypte ne maîtrisait pas la fonte du fer, ce métal tombé du ciel valait plus que l'or, et les textes le nomment littéralement le fer du ciel.",
-    nl:"In de windsels van de mummie geschoven, tegen de rechterdij. Het lemmet is in drieduizend driehonderd jaar niet geroest: röntgenfluorescentie toonde in 2016 een gehalte aan nikkel en kobalt dat kenmerkend is voor meteoorijzer. In een tijd waarin Egypte het smelten van ijzer niet beheerste, was dit uit de hemel gevallen metaal kostbaarder dan goud; de teksten noemen het letterlijk het ijzer van de hemel."
+    nl:"De dolk zat in de windsels van de mummie, tegen de rechterdij. Het lemmet is in 3.300 jaar niet geroest. Röntgenfluorescentie toonde in 2016 een gehalte aan nikkel en kobalt dat kenmerkend is voor meteoorijzer. Egypte beheerste het smelten van ijzer toen nog niet, en dit metaal uit de hemel was er kostbaarder dan goud. De teksten noemen het dan ook letterlijk het ijzer van de hemel."
   },
   mats:['or','gemme'],
   carter:'256k', je:'JE 61585',
@@ -979,7 +984,7 @@ const OBJ = [
   sub:{fr:'Bois doré ajouré, cuir',nl:'Opengewerkt verguld hout, leer'},
   desc:{
     fr:"Huit boucliers accompagnaient le roi, dont quatre purement cérémoniels : la planche de bois est ajourée en une dentelle dorée qui n'arrêterait aucune flèche. Sur l'un, Toutânkhamon en sphinx piétine ses ennemis ; sur un autre, il tient deux lions par la queue. Les quatre autres, plus sobres, sont de vrais boucliers de combat tendus de peau d'antilope.",
-    nl:"Acht schilden vergezelden de koning, waarvan er vier zuiver ceremonieel waren: de houten plank is opengewerkt tot vergulde kant die geen enkele pijl zou tegenhouden. Op het ene vertrapt Toetanchamon als sfinx zijn vijanden; op een ander houdt hij twee leeuwen bij de staart. De vier andere, soberder, zijn echte gevechtsschilden bespannen met antilopenhuid."
+    nl:"Acht schilden gingen mee, waarvan vier zuiver ceremonieel. Hun houten plank is opengewerkt tot vergulde kant en zou geen enkele pijl tegenhouden. Op het ene vertrapt Toetanchamon als sfinx zijn vijanden, op een ander houdt hij twee leeuwen bij de staart. De vier andere zijn soberder: echte gevechtsschilden, bespannen met antilopenhuid."
   },
   mats:['bois','or'],
   carter:'379a', je:'JE 61576',
@@ -996,7 +1001,7 @@ const OBJ = [
   sub:{fr:'Bois, résine noire, or, argent, obsidienne',nl:'Hout, zwarte hars, goud, zilver, obsidiaan'},
   desc:{
     fr:"Le chacal couché sur un coffre à traîneau, museau tourné vers l'entrée du Trésor. Deux mètres soixante-treize de long avec ses brancards de portage. Le corps est de bois enduit de résine noire — couleur du limon fertile et de la résurrection, non du deuil ; les oreilles, le collier et les griffes sont dorés, les yeux d'obsidienne. Une écharpe de lin, nouée autour du cou et datée par une inscription de l'an 7 d'Akhenaton, était encore en place.",
-    nl:"De jakhals ligt op een kist met slede, de snuit naar de ingang van de Schatkamer. Tweehonderddrieënzeventig centimeter lang inclusief draagbomen. Het lichaam is van hout bestreken met zwarte hars — de kleur van het vruchtbare slib en van de wederopstanding, niet van rouw; oren, halsband en klauwen zijn verguld, de ogen van obsidiaan. Een linnen sjaal om de hals, door een inscriptie gedateerd op jaar 7 van Achnaton, lag er nog omheen."
+    nl:"De jakhals ligt op een kist met slede, de snuit naar de ingang van de schatkamer. Met draagbomen erbij meet het geheel 2,73 meter. Het lichaam is van hout, bestreken met zwarte hars. Zwart stond voor het vruchtbare slib en voor de wederopstanding, niet voor rouw. Oren, halsband en klauwen zijn verguld, de ogen van obsidiaan. Om de hals lag nog een linnen sjaal, die door een inscriptie op jaar 7 van Achnaton wordt gedateerd."
   },
   mats:['bois','or','argent'],
   carter:'261', je:'JE 61444',
@@ -1012,7 +1017,7 @@ const OBJ = [
   sub:{fr:'Bois doré, quatre statues de déesses',nl:'Verguld hout, vier godinnenbeelden'},
   desc:{
     fr:"Un baldaquin doré porté sur un traîneau, autour duquel Isis, Nephthys, Neith et Selkis se tiennent debout, bras écartés, la tête légèrement tournée sur le côté — une liberté de pose exceptionnelle, héritée de l'art d'Amarna. Elles protègent les quatre fils d'Horus, gardiens des viscères. Carter jugea ce groupe le plus beau de toute la tombe.",
-    nl:"Een verguld baldakijn op een slede, waaromheen Isis, Nephthys, Neith en Selkis rechtop staan met gespreide armen en het hoofd licht opzij gedraaid — een uitzonderlijke vrijheid van houding, geërfd van de Amarna-kunst. Zij beschermen de vier zonen van Horus, bewakers van de ingewanden. Carter vond deze groep de mooiste van het hele graf."
+    nl:"Een verguld baldakijn op een slede. Eromheen staan Isis, Nephthys, Neith en Selkis rechtop, de armen gespreid en het hoofd licht opzij gedraaid. Die vrijheid van houding is uitzonderlijk en komt uit de Amarna-kunst. Samen beschermen ze de vier zonen van Horus, de bewakers van de ingewanden. Carter vond deze groep de mooiste van het hele graf."
   },
   mats:['bois','or'],
   carter:'266', je:'JE 60686',
@@ -1028,7 +1033,7 @@ const OBJ = [
   sub:{fr:'Albâtre calcite, quatre bouchons sculptés',nl:'Calciet-albast, vier gebeeldhouwde stoppen'},
   desc:{
     fr:"À l'intérieur du baldaquin, un bloc d'albâtre creusé de quatre cavités, chacune fermée par un bouchon en forme de tête royale coiffée du némès. On a longtemps cru y reconnaître Toutânkhamon ; les traits appartiendraient plutôt à un prédécesseur, peut-être Smenkhkarê, dont le mobilier funéraire fut réemployé à la hâte pour un roi mort trop jeune.",
-    nl:"Binnen het baldakijn staat een albasten blok met vier holtes, elk gesloten door een stop in de vorm van een koningshoofd met nemes. Lang meende men Toetanchamon te herkennen; de gelaatstrekken zouden eerder van een voorganger zijn, mogelijk Smenchkare, wiens grafuitrusting haastig werd hergebruikt voor een te jong gestorven koning."
+    nl:"Binnen het baldakijn staat een albasten blok met vier holtes. Elke holte heeft een stop in de vorm van een koningshoofd met nemes. Lang dacht men Toetanchamon te herkennen. Waarschijnlijk gaat het om een voorganger, mogelijk Smenchkare, wiens grafuitrusting haastig werd hergebruikt voor een koning die te jong stierf."
   },
   mats:['albatre'],
   carter:'266b', je:'JE 60687',
@@ -1044,7 +1049,7 @@ const OBJ = [
   sub:{fr:'Or, cornaline, obsidienne, verre',nl:'Goud, karneool, obsidiaan, glas'},
   desc:{
     fr:"Quatre cercueils d'or de trente-neuf centimètres, répliques exactes du deuxième cercueil du roi, logés dans les cavités de l'albâtre pour recevoir le foie, les poumons, l'estomac et les intestins. Ils portent encore, sous l'or gravé, les cartouches martelés d'un propriétaire antérieur : la preuve la plus nette du réemploi d'un mobilier funéraire qui n'avait pas été prévu pour Toutânkhamon.",
-    nl:"Vier gouden kistjes van negenendertig centimeter, exacte replica's van de tweede kist van de koning, geplaatst in de albasten holtes voor lever, longen, maag en darmen. Onder het gegraveerde goud dragen ze nog de weggehamerde cartouches van een eerdere eigenaar: het duidelijkste bewijs van hergebruik van een grafuitrusting die niet voor Toetanchamon bedoeld was."
+    nl:"Vier gouden kistjes van 39 cm, exacte replica's van de tweede kist van de koning. Ze passen in de albasten holtes en bevatten lever, longen, maag en darmen. Onder het gegraveerde goud zitten nog de weggehamerde cartouches van een eerdere eigenaar. Duidelijker bewijs dat deze grafuitrusting niet voor Toetanchamon gemaakt was, bestaat er niet."
   },
   mats:['or','gemme'],
   carter:'266g', je:'JE 60688',
@@ -1060,7 +1065,7 @@ const OBJ = [
   sub:{fr:'Or, cornaline, lapis, faïence',nl:'Goud, karneool, lapis, faience'},
   desc:{
     fr:"La déesse du ciel Nout, ailes déployées, tient les signes de l'éternité dans ses serres. Le pectoral sortait d'un coffret du Trésor où les bijoux avaient été jetés pêle-mêle par les pilleurs. Le travail est du cloisonné : des alvéoles d'or remplies de pâte de verre et de pierres taillées, technique qui exige que chaque cellule soit sertie individuellement.",
-    nl:"De hemelgodin Noet houdt met gespreide vleugels de tekens van de eeuwigheid in haar klauwen. Het pectoraal kwam uit een kistje in de Schatkamer waar de rovers de sieraden door elkaar hadden gegooid. Het is cloisonnéwerk: gouden cellen gevuld met glaspasta en geslepen steen, een techniek waarbij elke cel afzonderlijk moet worden gezet."
+    nl:"De hemelgodin Noet spreidt haar vleugels en houdt de tekens van de eeuwigheid in haar klauwen. Het pectoraal kwam uit een kistje in de schatkamer, waar de rovers de sieraden door elkaar hadden gegooid. Het is cloisonnéwerk: gouden cellen gevuld met glaspasta en geslepen steen. Elke cel moet afzonderlijk gezet worden."
   },
   mats:['or','gemme','faience'],
   carter:'261p1', je:'JE 61944',
@@ -1076,7 +1081,7 @@ const OBJ = [
   sub:{fr:'Or, faïence, cornaline, lapis',nl:'Goud, faience, karneool, lapis'},
   desc:{
     fr:"Cent quarante-trois amulettes furent disposées entre les couches de bandelettes de la momie, à des places prescrites par les rituels : le scarabée sur le cœur, le pilier djed le long de la colonne, le nœud d'Isis à la gorge, le vautour et le cobra sur le front. Chacune est une phrase de protection matérialisée, et l'ordre du bandelettage était lui-même un texte.",
-    nl:"Honderddrieënveertig amuletten werden tussen de lagen windsels van de mummie gelegd, op door rituelen voorgeschreven plaatsen: de scarabee op het hart, de djed-pijler langs de wervelkolom, de knoop van Isis aan de keel, de gier en de cobra op het voorhoofd. Elke amulet is een gematerialiseerde beschermingsformule, en de volgorde van het windselen was zelf een tekst."
+    nl:"143 amuletten lagen tussen de lagen windsels van de mummie, elk op een plaats die het ritueel voorschreef. De scarabee op het hart, de djed-pijler langs de wervelkolom, de knoop van Isis aan de keel, de gier en de cobra op het voorhoofd. Elke amulet is een beschermingsformule in materiaal. De volgorde van het windselen vormde zelf een tekst."
   },
   mats:['or','faience','gemme'],
   carter:'256 · 269', je:'JE 61897',
@@ -1095,7 +1100,7 @@ const OBJ = [
   sub:{fr:'Bois doré, résine, or',nl:'Verguld hout, hars, goud'},
   desc:{
     fr:"Vingt-huit coffrets noirs du Trésor contenaient chacun une statuette enveloppée de lin, dieux et images du roi : Toutânkhamon debout sur une panthère noire, harponnant depuis une barque de papyrus, porté par Menkeret. Les linges de certaines portaient une date d'atelier — le trousseau funéraire fut confectionné en quelques semaines à peine.",
-    nl:"Achtentwintig zwarte kistjes uit de Schatkamer bevatten elk een in linnen gewikkeld beeldje, goden en beelden van de koning: Toetanchamon staand op een zwarte panter, harpoenerend vanuit een papyrusboot, gedragen door Menkeret. Op sommige doeken stond een atelierdatum — de grafuitzet werd in amper enkele weken vervaardigd."
+    nl:"28 zwarte kistjes uit de schatkamer bevatten elk een beeldje, in linnen gewikkeld: goden, en beelden van de koning zelf. Toetanchamon staand op een zwarte panter, harpoenerend vanuit een papyrusboot, gedragen door Menkeret. Op sommige doeken stond een atelierdatum. De grafuitzet is in amper enkele weken vervaardigd."
   },
   mats:['bois','or'],
   carter:'275 · 289', je:'JE 60709',
@@ -1111,52 +1116,52 @@ const TL = [
   {d:{fr:'4 novembre 1922',nl:'4 november 1922'},key:1,
    t:{fr:'La première marche',nl:'De eerste trede'},
    p:{fr:"Sixième saison de fouilles, la dernière que Carnarvon accepte de financer. Un porteur d'eau dégage le sable pour poser ses jarres et bute sur une marche taillée dans la roche, sous les gravats de la tombe de Ramsès VI. L'enfant s'appelait Hussein Abdel-Rassoul.",
-       nl:"Het zesde opgravingsseizoen, het laatste dat Carnarvon wilde bekostigen. Een waterdrager schoof het zand opzij om zijn kruiken neer te zetten en stuitte op een in de rots gehouwen trede, onder het puin van het graf van Ramses VI. De jongen heette Hoessein Abdel-Rassoel."},
+       nl:"Het zesde opgravingsseizoen, en het laatste dat Carnarvon wilde betalen. Een waterdrager schoof zand opzij om zijn kruiken neer te zetten en stuitte op een trede die in de rots was gehouwen, onder het puin van het graf van Ramses VI. De jongen heette Hoessein Abdel-Rassoel."},
    img:'Hussein Abdel-Rassoul par Harry Burton vers 1925, vall\u00E9e des rois.jpg'},
   {d:{fr:'5 novembre 1922',nl:'5 november 1922'},key:0,
    t:{fr:'La porte scellée',nl:'De verzegelde deur'},
    p:{fr:"Seize marches dégagées mènent à une porte murée, couverte des sceaux de la nécropole : le chacal couché au-dessus de neuf captifs. Certains sceaux portent le nom de Toutânkhamon, d'autres montrent que la porte a été rouverte puis remurée dans l'Antiquité. Carter fait tout recouvrir et télégraphie à Carnarvon, resté en Angleterre.",
-       nl:"Zestien vrijgelegde treden leiden naar een dichtgemetselde deur, bedekt met de zegels van de necropolis: de liggende jakhals boven negen gevangenen. Sommige zegels dragen de naam van Toetanchamon, andere tonen dat de deur in de oudheid heropend en opnieuw dichtgemetseld werd. Carter laat alles weer afdekken en telegrafeert naar Carnarvon in Engeland."},
+       nl:"16 vrijgemaakte treden leiden naar een dichtgemetselde deur, bedekt met de zegels van de necropolis: de liggende jakhals boven negen gevangenen. Op sommige zegels staat de naam van Toetanchamon. Andere tonen dat de deur in de oudheid is opengebroken en weer dichtgemetseld. Carter laat alles opnieuw afdekken en telegrafeert naar Carnarvon in Engeland."},
    img:'Burton Tutankhamun tomb photographs 1 009.jpg'},
   {d:{fr:'26 novembre 1922',nl:'26 november 1922'},key:1,
    t:{fr:'Des merveilles',nl:'Wonderlijke dingen'},
    p:{fr:"Carnarvon arrivé, Carter perce un trou dans la seconde porte murée et y glisse une bougie. L'air chaud fait vaciller la flamme ; des formes d'or émergent de l'obscurité. À Carnarvon qui lui demande s'il voit quelque chose, il répond par trois mots seulement : des merveilles.",
-       nl:"Carnarvon is gearriveerd; Carter maakt een gat in de tweede dichtgemetselde deur en steekt er een kaars doorheen. De warme lucht doet de vlam flakkeren; gouden vormen doemen op uit het donker. Op de vraag van Carnarvon of hij iets ziet, antwoordt hij met slechts drie woorden: wonderlijke dingen."},
+       nl:"Carnarvon is aangekomen. Carter boort een gat in de tweede dichtgemetselde deur en steekt er een kaars doorheen. De warme lucht laat de vlam flakkeren, en uit het donker doemen gouden vormen op. Carnarvon vraagt of hij iets ziet. Carter antwoordt met drie woorden: wonderbaarlijke dingen."},
    img:'Howard Carter und Lord Carnarvon 1922.jpg'},
   {d:{fr:'Décembre 1922',nl:'December 1922'},key:0,
    t:{fr:'Le laboratoire de KV15',nl:'Het laboratorium in KV15'},
    p:{fr:"Carter comprend que la fouille sera une entreprise de conservation autant que d'archéologie. Il recrute le chimiste Alfred Lucas et le photographe Harry Burton, prêté par le Metropolitan Museum, et installe l'atelier dans la tombe voisine de Séthi II. Burton produira près de trois mille négatifs.",
-       nl:"Carter beseft dat de opgraving evenzeer een conserveringsonderneming als archeologie zal zijn. Hij haalt scheikundige Alfred Lucas en fotograaf Harry Burton erbij, uitgeleend door het Metropolitan Museum, en richt het atelier in in het naburige graf van Sethi II. Burton zal bijna drieduizend negatieven maken."},
+       nl:"Carter beseft dat deze opgraving evenzeer conserveren wordt als graven. Hij haalt er scheikundige Alfred Lucas bij en fotograaf Harry Burton, uitgeleend door het Metropolitan Museum. Het atelier komt in het naburige graf van Sethi II. Burton zal er bijna 3.000 negatieven maken."},
    img:'Tomb of Seti II, used as workshop to conserve artifacts from Tutankhamun\u0027s tomb.png'},
   {d:{fr:'16 février 1923',nl:'16 februari 1923'},key:1,
    t:{fr:'La chambre funéraire',nl:'De grafkamer'},
    p:{fr:"Devant une vingtaine d'invités, Carter abat la cloison entre les deux gardiens du Ka. Derrière : un mur d'or massif, la paroi de la première chapelle, à quelques centimètres seulement des murs de la chambre. La tombe est intacte.",
-       nl:"Voor een twintigtal genodigden haalt Carter de wand tussen de twee Ka-wachters neer. Erachter: een muur van massief goud, de wand van de eerste schrijn, op slechts enkele centimeters van de kamermuren. Het graf is ongeschonden."},
+       nl:"Voor een twintigtal genodigden breekt Carter de wand tussen de twee ka-wachters af. Erachter: een muur van massief goud, de wand van de eerste schrijn, op enkele centimeters van de kamermuren. Het graf is ongeschonden."},
    img:'The Moment Carter Opens the Shrine.jpg'},
   {d:{fr:'5 avril 1923',nl:'5 april 1923'},key:0,
    t:{fr:'La mort de Carnarvon',nl:'De dood van Carnarvon'},
    p:{fr:"Lord Carnarvon meurt au Caire d'une septicémie partie d'une piqûre de moustique infectée en se rasant. La presse britannique, à qui le Times avait acheté l'exclusivité au grand dam de ses concurrents, invente la malédiction du pharaon. Des vingt-deux personnes présentes à l'ouverture de la chambre funéraire, six seulement étaient mortes dix ans plus tard.",
-       nl:"Lord Carnarvon sterft in Caïro aan bloedvergiftiging, ontstaan uit een bij het scheren opengehaalde muggenbeet. De Britse pers — de Times had de exclusiviteit gekocht, tot woede van de concurrentie — verzint de vloek van de farao. Van de tweeëntwintig aanwezigen bij de opening van de grafkamer waren er tien jaar later slechts zes overleden."},
+       nl:"Lord Carnarvon sterft in Caïro aan bloedvergiftiging, ontstaan uit een muggenbeet die hij bij het scheren had opengehaald. De Britse pers verzint daarop de vloek van de farao; de Times had de exclusiviteit gekocht, tot woede van de concurrentie. Van de 22 aanwezigen bij de opening van de grafkamer waren er tien jaar later zes overleden."},
    img:'Tourists outside Tutankhamun\u0027s tomb, February 1923.jpg'},
   {d:{fr:'12 février 1924',nl:'12 februari 1924'},key:0,
    t:{fr:'Le couvercle se lève',nl:'Het deksel gaat omhoog'},
    p:{fr:"Le couvercle de granit, plus d'une tonne, est soulevé par des palans. Sous des linceuls de lin roussis par le temps apparaît le premier cercueil doré. Quelques jours plus tard, Carter se brouille avec le Service des antiquités égyptien et ferme la tombe ; les travaux resteront suspendus près d'un an.",
-       nl:"Het granieten deksel van ruim een ton wordt met takels opgetild. Onder door de tijd verkleurde linnen lijkwaden verschijnt de eerste vergulde kist. Enkele dagen later krijgt Carter ruzie met de Egyptische Oudheidkundige Dienst en sluit hij het graf; het werk ligt bijna een jaar stil."},
+       nl:"Takels tillen het granieten deksel van ruim een ton op. Onder verkleurde linnen lijkwaden verschijnt de eerste vergulde kist. Enkele dagen later krijgt Carter ruzie met de Egyptische Oudheidkundige Dienst en sluit hij het graf. Het werk ligt bijna een jaar stil."},
    img:'Vallei der Koningen. Tombe van Toetanchamon Grafkamer Open deuren van de vergulde schrijnen met daarin de sarcofaag van Toetanchamon, GDE002084.jpg'},
   {d:{fr:'28 octobre 1925',nl:'28 oktober 1925'},key:1,
    t:{fr:'Le masque',nl:'Het masker'},
    p:{fr:"Après le troisième cercueil, celui d'or massif, le masque apparaît sur le visage de la momie, collé par les onguents durcis. Il faudra le chauffer à la lampe à souder et le dégager au ciseau. Le roi est un adolescent d'environ dix-neuf ans, mesurant un mètre soixante-cinq.",
-       nl:"Na de derde kist, die van massief goud, verschijnt het masker op het gezicht van de mummie, vastgekleefd door uitgeharde zalven. Het moet met een soldeerlamp verwarmd en met een beitel losgemaakt worden. De koning is een jongeman van ongeveer negentien jaar, één meter vijfenzestig lang."},
+       nl:"Na de derde kist, die van massief goud, komt het masker tevoorschijn op het gezicht van de mummie, vastgekleefd door uitgeharde zalven. Het moet met een soldeerlamp verwarmd en met een beitel losgemaakt worden. De koning blijkt een jongeman van ongeveer 19 jaar, 1,65 meter lang."},
    img:'Egypt. Cairo. King Tutankhamun\u0027s mask LOC matpc.23053.jpg'},
   {d:{fr:'1932',nl:'1932'},key:0,
    t:{fr:'Dix ans de fouille',nl:'Tien jaar opgraving'},
    p:{fr:"Carter achève l'inventaire : cinq mille trois cent quatre-vingt-dix-huit objets, chacun numéroté, dessiné, photographié. Ce catalogue reste le fondement de toute étude sur la tombe. Carter mourra en 1939 sans avoir publié le rapport scientifique définitif ; ses fiches sont conservées au Griffith Institute d'Oxford.",
-       nl:"Carter voltooit de inventaris: vijfduizend driehonderdachtennegentig voorwerpen, elk genummerd, getekend en gefotografeerd. Die catalogus blijft de basis van elk onderzoek naar het graf. Carter sterft in 1939 zonder het definitieve wetenschappelijke rapport te hebben gepubliceerd; zijn fiches liggen in het Griffith Institute in Oxford."},
+       nl:"Carter voltooit de inventaris: 5.398 voorwerpen, elk genummerd, getekend en gefotografeerd. Die catalogus is nog altijd de basis van elk onderzoek naar het graf. Carter sterft in 1939 zonder het definitieve wetenschappelijke rapport te publiceren. Zijn fiches liggen in het Griffith Institute in Oxford."},
    img:'Alfred Lucas working in Tutankhamun\u0027s tomb, 1923.png'},
   {d:{fr:'Aujourd\u2019hui',nl:'Vandaag'},key:1,
    t:{fr:'Du Caire à Gizeh',nl:'Van Caïro naar Gizeh'},
    p:{fr:"La collection a quitté le musée du Caire pour le Grand Musée égyptien de Gizeh, où elle est présentée dans son intégralité pour la première fois. Seul le roi n'a pas bougé : sa momie repose toujours dans KV62, dans une vitrine climatisée installée au pied du sarcophage vide.",
-       nl:"De collectie is van het museum in Caïro verhuisd naar het Grand Egyptian Museum in Gizeh, waar ze voor het eerst volledig te zien is. Alleen de koning is gebleven: zijn mummie rust nog altijd in KV62, in een geklimatiseerde vitrine aan de voet van de lege sarcofaag."},
+       nl:"De collectie is verhuisd van het museum in Caïro naar het Grand Egyptian Museum in Gizeh, waar ze voor het eerst volledig te zien is. Alleen de koning bleef achter. Zijn mummie ligt nog altijd in KV62, in een geklimatiseerde vitrine aan de voet van de lege sarcofaag."},
    img:'Luxor. Vallei der Koningen. Tombe van Ramses VI Doorsnede en connectie met de tombe van Toetanchamon, GDE002405.jpg'}
 ];
 
@@ -1308,7 +1313,7 @@ const CARTS = [
     tr:'twt-\u02BF\u0331n\u1E2B-jmn',
     nm:{fr:'Toutânkhamon',nl:'Toetanchamon'},
     mn:{fr:'« Image vivante d’Amon » — le nom pris après le retour à l’ancienne religion. Les trois premiers signes écrivent Amon : le nom du dieu passe devant celui du roi par transposition honorifique, mais on prononce le roi d’abord.',
-        nl:'“Levend beeld van Amon” — de naam na de terugkeer naar de oude religie. De eerste drie tekens schrijven Amon: de naam van de god staat vooraan uit eerbied, maar men spreekt de koning eerst uit.'},
+        nl:"‘Levend beeld van Amon’, de naam die hij aannam na de terugkeer naar de oude religie. De eerste drie tekens schrijven Amon: de naam van de god staat vooraan uit eerbied, maar je spreekt de koning eerst uit."},
     signs:[
       {s:'\u{131CB}', v:'j',  d:{fr:'roseau fleuri',nl:'bloeiend riet'}},
       {s:'\u{133E0}', v:'mn', d:{fr:'le damier',nl:'het speelbord'}},
@@ -1344,10 +1349,10 @@ const CART_PHOTO = [
 
 const KING_FACTS = [
   {k:{fr:'Naissance',nl:'Geboorte'},        v:{fr:'vers 1342 avant notre ère',nl:'omstreeks 1342 v.Chr.'}},
-  {k:{fr:'Règne',nl:'Regering'},            v:{fr:'vers 1332 à 1323 — environ dix ans',nl:'ca. 1332 tot 1323 — ongeveer tien jaar'}},
+  {k:{fr:'Règne',nl:'Regering'},            v:{fr:'vers 1332 à 1323 — environ dix ans',nl:'ca. 1332 tot 1323, ongeveer tien jaar'}},
   {k:{fr:'Dynastie',nl:'Dynastie'},         v:{fr:'XVIII°, Nouvel Empire',nl:'18e, Nieuwe Rijk'}},
-  {k:{fr:'Père',nl:'Vader'},                v:{fr:'Akhenaton, ou Smenkhkarê — débattu',nl:'Achnaton, of Smenchkare — omstreden'}},
-  {k:{fr:'Mère',nl:'Moeder'},               v:{fr:'la momie dite « la Dame plus jeune », KV35',nl:'de mummie “de Jongere Dame”, KV35'}},
+  {k:{fr:'Père',nl:'Vader'},                v:{fr:'Akhenaton, ou Smenkhkarê — débattu',nl:'Achnaton, of Smenchkare; omstreden'}},
+  {k:{fr:'Mère',nl:'Moeder'},               v:{fr:'la momie dite « la Dame plus jeune », KV35',nl:'de mummie ‘de Jongere Dame’, KV35'}},
   {k:{fr:'Épouse',nl:'Echtgenote'},         v:{fr:'Ânkhesenamon, sa demi-sœur',nl:'Anchesenamon, zijn halfzus'}},
   {k:{fr:'Enfants',nl:'Kinderen'},          v:{fr:'deux filles mort-nées',nl:'twee doodgeboren dochters'}},
   {k:{fr:'Successeur',nl:'Opvolger'},       v:{fr:'Aÿ, son vieux conseiller',nl:'Aÿ, zijn oude raadsman'}},
@@ -1358,32 +1363,32 @@ const KING_FACTS = [
 const KING = [
  { t:{fr:'Un enfant de l’hérésie',nl:'Een kind van de ketterij'},
    p:{fr:"Il naît vers 1342 dans une ville qui vient de sortir du sable. Son père — Akhenaton selon la plupart des égyptologues, Smenkhkarê selon d'autres — a fermé les temples d'Amon, dispersé le clergé et fondé une capitale neuve, Akhetaton, pour n'y honorer qu'un seul dieu : le disque solaire. L'enfant reçoit un nom qui proclame cette foi, Toutânkhaton. Sa mère est une momie anonyme retrouvée dans KV35, que les analyses de 2010 disent sœur de son père — résultats que plusieurs généticiens contestent, l'ADN se conservant mal sous ce climat.",
-      nl:"Hij wordt omstreeks 1342 geboren in een stad die net uit het zand was verrezen. Zijn vader — Achnaton volgens de meeste egyptologen, Smenchkare volgens anderen — had de tempels van Amon gesloten, de priesterschap verspreid en een nieuwe hoofdstad gesticht, Achetaton, om er één enkele god te vereren: de zonneschijf. Het kind krijgt een naam die dat geloof verkondigt: Toetanchaton. Zijn moeder is een naamloze mummie uit KV35, die volgens analyses uit 2010 een zus van zijn vader was — een uitkomst die meerdere genetici betwisten, omdat DNA in dit klimaat slecht bewaart."},
+      nl:"Hij wordt omstreeks 1342 geboren in een stad die pas uit het zand was verrezen. Zijn vader had de tempels van Amon gesloten, de priesters verjaagd en een nieuwe hoofdstad gesticht, Achetaton, om er één enkele god te vereren: de zonneschijf. Wie die vader precies was, staat niet vast. De meeste egyptologen houden het op Achnaton, anderen op Smenchkare. Het kind krijgt een naam die het nieuwe geloof verkondigt: Toetanchaton. Zijn moeder is een naamloze mummie uit KV35. Analyses uit 2010 maken haar tot een zus van zijn vader, maar verschillende genetici betwisten dat: DNA bewaart slecht in dit klimaat."},
    img:'Mold with Birth Name of Tutankhamen LACMA M.80.202.366.jpg' },
 
  { t:{fr:'Roi à neuf ans',nl:'Koning op zijn negende'},
    p:{fr:"Akhenaton meurt, deux règnes brefs passent, et le trône échoit à un garçon d'environ neuf ans. Il épouse Ânkhesenamon, fille d'Akhenaton et de Néfertiti, donc sa demi-sœur — un mariage ordinaire dans une famille royale égyptienne, où la lignée se transmet aussi par les femmes. Le pouvoir réel appartient à deux hommes : Aÿ, vieux conseiller de cour, et Horemheb, chef des armées. Le dossier du trône doré, où la reine oint son mari sous les rayons d'Aton, reste le portrait le plus intime du couple.",
-      nl:"Achnaton sterft, twee korte regeringen gaan voorbij, en de troon valt toe aan een jongen van ongeveer negen. Hij trouwt met Anchesenamon, dochter van Achnaton en Nefertiti, dus zijn halfzus — een gewoon huwelijk in een Egyptisch koningshuis, waar de lijn ook via de vrouwen liep. De werkelijke macht ligt bij twee mannen: Aÿ, de oude hoveling, en Horemheb, legeraanvoerder. De rugleuning van de gouden troon, waar de koningin haar man zalft onder de stralen van Aton, blijft het intiemste portret van het paar."},
+      nl:"Achnaton sterft, twee korte regeringen gaan voorbij, en dan komt een jongen van een jaar of negen op de troon. Hij trouwt met Anchesenamon, dochter van Achnaton en Nefertiti, en dus zijn halfzus. In een Egyptisch koningshuis was dat gewoon: de lijn liep ook via de vrouwen. De echte macht ligt bij twee mannen, Ay de oude hoveling en Horemheb de legeraanvoerder. Op de rugleuning van de gouden troon zalft de koningin haar man. Het blijft het intiemste portret van het paar."},
    img:'\u00C4gyptisches Museum Kairo 2019-11-09 Tutanchamun Grabschatz 01.jpg' },
 
  { t:{fr:'Le retour d’Amon',nl:'De terugkeer van Amon'},
    p:{fr:"Vers la troisième année du règne, tout bascule. La cour quitte Akhetaton, les temples rouvrent, le clergé rentre. Le roi change de nom : Toutânkhaton devient Toutânkhamon, la reine suit. Une longue inscription, la stèle de la Restauration, décrit le pays laissé à l'abandon par l'hérésie et proclame la réparation — texte de propagande autant que de piété, rédigé par des adultes au nom d'un adolescent. C'est ce geste, et non son règne, qui fait de lui une figure historique.",
-      nl:"Rond het derde regeringsjaar kantelt alles. Het hof verlaat Achetaton, de tempels gaan open, de priesters keren terug. De koning verandert van naam: Toetanchaton wordt Toetanchamon, en de koningin volgt. Een lange inscriptie, de Restauratiestele, beschrijft het land dat door de ketterij verwaarloosd was en kondigt het herstel aan — evenzeer propaganda als vroomheid, opgesteld door volwassenen in naam van een tiener. Dat gebaar, en niet zijn regering, maakt hem tot een historische figuur."},
+      nl:"Rond het derde regeringsjaar kantelt alles. Het hof verlaat Achetaton, de tempels gaan weer open, de priesters keren terug. De koning verandert van naam: Toetanchaton wordt Toetanchamon, en de koningin doet hetzelfde. Een lange inscriptie, de Restauratiestele, beschrijft hoe de ketterij het land had laten verkommeren en kondigt het herstel aan. Het is even goed propaganda als vroomheid, opgesteld door volwassenen in naam van een tiener. Dat gebaar maakt hem tot een historische figuur, niet zijn regering."},
    img:'Egitto, stele a nome di tutankhamun, faraione d\u0027egitto, da abydos, 1327 ac ca.jpg' },
 
  { t:{fr:'Un corps fragile',nl:'Een broos lichaam'},
    p:{fr:"La momie et les examens successifs dessinent un adolescent en mauvaise santé : pied gauche déformé, nécrose osseuse, palais fendu, traces de paludisme. La tombe contenait environ cent trente cannes, dont plusieurs usées par l'usage — il marchait avec appui. Une fracture ouverte de la jambe, survenue peu avant la mort, a longtemps servi d'explication, du chariot renversé à l'assassinat. Aucune hypothèse ne fait consensus, et beaucoup des dégâts visibles sur le corps datent en réalité de son dégagement en 1925.",
-      nl:"De mummie en de opeenvolgende onderzoeken tonen een tiener in slechte gezondheid: een misvormde linkervoet, botnecrose, een gespleten gehemelte, sporen van malaria. In het graf lagen zo'n honderddertig wandelstokken, meerdere met slijtage — hij liep met steun. Een open beenbreuk kort voor zijn dood diende lang als verklaring, van een omgeslagen wagen tot moord. Geen enkele hypothese wordt algemeen aanvaard, en veel van de zichtbare schade aan het lichaam stamt in werkelijkheid uit de berging van 1925."},
+      nl:"De mummie en de opeenvolgende onderzoeken tonen een tiener met een zwakke gezondheid: een misvormde linkervoet, botnecrose, een gespleten gehemelte, sporen van malaria. In het graf lagen zo'n 130 wandelstokken, verschillende met duidelijke slijtage. Hij liep met steun. Kort voor zijn dood brak hij zijn been open. Die breuk diende lang als verklaring, van een omgeslagen wagen tot moord. Geen enkele hypothese wordt algemeen aanvaard, en veel van de schade aan het lichaam stamt in werkelijkheid uit de berging van 1925."},
    img:'Howard Carter opening mummy of King Tut cph.3b08637.jpg' },
 
  { t:{fr:'Aucune descendance',nl:'Geen nageslacht'},
    p:{fr:"Dans un coffret du Trésor, Carter trouva deux minuscules cercueils emboîtés contenant deux fœtus momifiés, l'un de cinq mois, l'autre de sept à neuf. Ce sont les filles du couple royal. Aucun héritier ne survit donc au roi, et c'est de cette absence que naît la crise : une lettre parvenue aux archives hittites, envoyée par une reine d'Égypte veuve qui demande un prince étranger pour époux, est le plus souvent attribuée à Ânkhesenamon.",
-      nl:"In een kistje in de Schatkamer vond Carter twee piepkleine in elkaar geschoven kistjes met twee gemummificeerde foetussen, de ene van vijf maanden, de andere van zeven tot negen. Het zijn de dochters van het koningspaar. Er overleeft dus geen erfgenaam, en uit die leegte ontstaat de crisis: een brief in het Hettitische archief, van een weduwe geworden koningin van Egypte die om een buitenlandse prins als echtgenoot vraagt, wordt meestal aan Anchesenamon toegeschreven."},
+      nl:"In een kistje in de schatkamer vond Carter twee piepkleine in elkaar geschoven kistjes, met daarin twee gemummificeerde foetussen: de ene van vijf maanden, de andere van zeven tot negen. Het zijn de dochters van het koningspaar. Er overleeft dus geen erfgenaam, en uit die leegte ontstaat een crisis. In het Hettitische archief ligt een brief van een weduwe geworden koningin van Egypte die om een buitenlandse prins als echtgenoot vraagt. Meestal wordt hij aan Anchesenamon toegeschreven."},
    img:null },
 
  { t:{fr:'Effacé, donc sauvé',nl:'Uitgewist, en daarom gered'},
    p:{fr:"Aÿ ceint la couronne et enterre son prédécesseur dans une tombe trop petite, sans doute prévue pour lui-même. Horemheb lui succède et entreprend d'effacer la parenthèse amarnienne : monuments démontés, noms martelés, listes royales sautant d'Amenhotep III à Horemheb. Toutânkhamon disparaît de la mémoire officielle. Un siècle et demi plus tard, les déblais du chantier de Ramsès VI recouvrent l'entrée de sa tombe. C'est cet oubli qui l'a protégée des pillages massifs, et qui a fait de lui, trois mille ans après, le pharaon le plus célèbre du monde.",
-      nl:"Aÿ zet de kroon op en begraaft zijn voorganger in een te klein graf, waarschijnlijk voor hemzelf bedoeld. Horemheb volgt hem op en begint de Amarna-episode uit te wissen: monumenten afgebroken, namen weggehakt, koningslijsten die van Amenhotep III meteen naar Horemheb springen. Toetanchamon verdwijnt uit het officiële geheugen. Anderhalve eeuw later bedekt het puin van de werf van Ramses VI de ingang van zijn graf. Juist die vergetelheid heeft het behoed voor de grote plunderingen, en heeft van hem, drieduizend jaar later, de beroemdste farao ter wereld gemaakt."},
+      nl:"Ay zet de kroon op en begraaft zijn voorganger in een te klein graf, waarschijnlijk voor hemzelf bedoeld. Horemheb volgt hem op en wist de Amarna-episode uit: monumenten afgebroken, namen weggehakt, koningslijsten die van Amenhotep III meteen naar Horemheb springen. Toetanchamon verdwijnt uit het officiële geheugen. Anderhalve eeuw later bedekt het puin van de werf van Ramses VI de ingang van zijn graf. Juist die vergetelheid heeft het graf behoed voor de grote plunderingen, en heeft van hem drieduizend jaar later de beroemdste farao ter wereld gemaakt."},
    img:'Nubian Tribute Presented to King Tutankhamun, Tomb of Huy MET DT221112 (Tut).jpg' }
 ];
 
@@ -1402,13 +1407,13 @@ const FAMILY = [
       { nm:{fr:'Amenhotep III',nl:'Amenhotep III'},
         rol:{fr:'Grand-père',nl:'Grootvader'},
         note:{fr:"Trente-huit ans d'un règne fastueux, à l'apogée de l'Égypte. Une statuette d'or à son effigie dormait dans le Trésor de KV62.",
-              nl:"Achtendertig jaar van een weelderige regering, op het hoogtepunt van Egypte. Een gouden beeldje van hem lag in de Schatkamer van KV62."},
+              nl:"38 jaar van een weelderige regering, op het hoogtepunt van Egypte. In de schatkamer van KV62 lag een gouden beeldje van hem."},
         imgs:['Amenhotep III Cairo Em.jpg',
               'Colossal statue of Amenhotep III and Queen Tiye, 1387-1350 BCE; Egyptian Museum, Cairo (1).jpg'] },
       { nm:{fr:'Tiyé',nl:'Teje'},
         rol:{fr:'Grand-mère',nl:'Grootmoeder'},
         note:{fr:"Reine d'origine non royale, d'une influence politique rare. Une mèche de ses cheveux était déposée dans le Trésor, en cercueils emboîtés.",
-              nl:"Koningin van niet-koninklijke afkomst, met een zeldzame politieke invloed. Een lok van haar haar lag in de Schatkamer, in geneste kistjes."},
+              nl:"Een koningin van niet-koninklijke afkomst, met zeldzaam veel politieke invloed. In de schatkamer lag een lok van haar haar, in geneste kistjes."},
         imgs:['Colossal statue of Amenhotep III and Queen Tiye, 1387-1350 BCE; Egyptian Museum, Cairo (5).jpg',
               'Scarab Depicting Queen Tiye MET DP310886.jpg'] }
     ]
@@ -1421,7 +1426,7 @@ const FAMILY = [
         rol:{fr:'Père — probable',nl:'Vader — waarschijnlijk'},
         dash:1,
         note:{fr:"Le roi hérétique. La momie de KV55, presque certainement la sienne, présente un crâne très proche de celui de Toutânkhamon. Certains lui préfèrent Smenkhkarê.",
-              nl:"De ketterse koning. De mummie uit KV55, vrijwel zeker de zijne, heeft een schedel die sterk op die van Toetanchamon lijkt. Sommigen houden het op Smenchkare."},
+              nl:"De ketterse koning. De mummie uit KV55 is vrijwel zeker de zijne en heeft een schedel die sterk op die van Toetanchamon lijkt. Sommigen houden het liever op Smenchkare."},
         imgs:['Colossal Statue of Amenhotep IV from Karnak, 1356-1350 BCE (1).jpg',
               'Colossal statue of King Amenhotep IV Akhenaten00 (2).jpg',
               'Colossal-sandstone-statue-of-Akhenaten.jpg'] },
@@ -1429,7 +1434,7 @@ const FAMILY = [
         rol:{fr:'Mère — momie de KV35',nl:'Moeder — mummie uit KV35'},
         dash:1, noface:1,
         note:{fr:"Momie anonyme. L'analyse de 2010 en fait une sœur d'Akhenaton, donc fille d'Amenhotep III et de Tiyé — ce qui ferait des parents du roi un frère et une sœur.",
-              nl:"Naamloze mummie. De analyse van 2010 maakt haar tot een zus van Achnaton, en dus dochter van Amenhotep III en Teje — waarmee de ouders van de koning broer en zus zouden zijn."} }
+              nl:"Een naamloze mummie. Volgens de analyse van 2010 is zij een zus van Achnaton, en dus een dochter van Amenhotep III en Teje. De ouders van de koning zouden dan broer en zus zijn."} }
     ]
   },
   {
@@ -1446,7 +1451,7 @@ const FAMILY = [
         rol:{fr:'Père possible',nl:'Mogelijke vader'},
         dash:1, noface:1,
         note:{fr:"Roi éphémère de la fin d'Amarna. Aucune représentation certaine ne subsiste : l'effacement de la période a emporté son visage.",
-              nl:"Kortstondige koning aan het eind van Amarna. Er is geen enkele zekere afbeelding bewaard: de uitwissing van die periode heeft zijn gezicht meegenomen."} }
+              nl:"Een kortstondige koning aan het eind van Amarna. Er is geen enkele zekere afbeelding van hem bewaard: de uitwissing van die periode heeft zijn gezicht meegenomen."} }
     ]
   },
   {
@@ -1456,12 +1461,12 @@ const FAMILY = [
       { nm:{fr:'Toutânkhamon',nl:'Toetanchamon'},
         rol:{fr:'Le roi',nl:'De koning'},
         note:{fr:"Monté sur le trône vers neuf ans, mort vers dix-neuf. Son pied déformé et sa fente palatine sont souvent rattachés à la consanguinité de ses parents.",
-              nl:"Op zijn negende op de troon, gestorven rond zijn negentiende. Zijn misvormde voet en gespleten gehemelte worden vaak aan de bloedverwantschap van zijn ouders toegeschreven."},
+              nl:"Op zijn negende op de troon, gestorven rond zijn negentiende. Zijn misvormde voet en gespleten gehemelte worden vaak toegeschreven aan de bloedverwantschap van zijn ouders."},
         imgs:['Tutmask.jpg','Tuthankhamun Egyptian Museum.jpg'] },
       { nm:{fr:'Ânkhesenamon',nl:'Anchesenamon'},
         rol:{fr:'Épouse et demi-sœur',nl:'Echtgenote en halfzus'},
         note:{fr:"Fille d'Akhenaton et de Néfertiti. On la voit oindre son mari au dossier du trône doré, et leurs deux cartouches ornent le coffret de mariage du Trésor.",
-              nl:"Dochter van Achnaton en Nefertiti. Zij zalft haar man op de rugleuning van de gouden troon, en hun beider cartouches sieren de huwelijkskist uit de Schatkamer."},
+              nl:"Dochter van Achnaton en Nefertiti. Zij zalft haar man op de rugleuning van de gouden troon, en hun beide cartouches sieren de huwelijkskist uit de schatkamer."},
         imgs:['\u00C4gyptisches Museum Kairo 2019-11-09 Tutanchamun Grabschatz 01.jpg',
               'Vallei der Koningen. Tombe van Toetanchamon Schatkamer Huwelijkskist met cartouche van Toetanchamon en Anchesenamon, GDE002149.jpg'] }
     ]
@@ -1474,7 +1479,7 @@ const FAMILY = [
         rol:{fr:'317a et 317b',nl:'317a en 317b'},
         solo:1, noface:1,
         note:{fr:"Deux fœtus momifiés, l'un de cinq mois, l'autre de sept à neuf, retrouvés dans un coffret du Trésor en cercueils miniatures. Faute d'héritier, la XVIII° dynastie s'éteint avec eux.",
-              nl:"Twee gemummificeerde foetussen, de ene van vijf maanden, de andere van zeven tot negen, gevonden in een kistje in de Schatkamer in miniatuurkistjes. Zonder erfgenaam sterft de 18e dynastie met hen uit."} }
+              nl:"Twee gemummificeerde foetussen, de ene van vijf maanden, de andere van zeven tot negen. Ze lagen in miniatuurkistjes in een kist in de schatkamer. Zonder erfgenaam sterft de 18e dynastie met hen uit."} }
     ]
   }
 ];
@@ -1518,6 +1523,7 @@ const T = {
     treeNoFace:'Aucune représentation',
     treeNote:"Ces portraits ne sont pas des ressemblances : la statuaire égyptienne obéit à des conventions, et le visage allongé d'Akhenaton relève d'un choix théologique, non de son anatomie. Deux figures n'ont aucune image parce que l'effacement de la période amarnienne a emporté leurs représentations, et je n'ai pas montré la momie de la mère ni les deux fœtus.",
 
+    swipeHint:'Glisser pour changer · toucher pour agrandir',
     d3AIhead:'Image de synthèse',
     d3AI:"Ce modèle a été généré par une intelligence artificielle à partir de photographies : ce n'est pas une mesure de l'objet. Les proportions sont plausibles, mais le dos, les inscriptions et le détail du némès sont inventés. Aucun relevé public du masque n'existe à ce jour.",
 
@@ -1538,12 +1544,12 @@ const T = {
   nl:{
     kv:'KV62 · Vallei der Koningen',
     title:'Toetanchamon',
-    tagline:"Vier kamers, vijfduizend driehonderdachtennegentig voorwerpen, en tien jaar om ze eruit te halen.",
+    tagline:"Vier kamers, 5.398 voorwerpen, en tien jaar om ze eruit te krijgen.",
     hint:'Beweeg je vinger om bij te lichten',
     enter:'Binnengaan',
     back:'← Terug',
     navPlan:'Het graf', navChrono:'1922', navQuiz:'Quiz', navCred:'Credits',
-    planLede:"Op 4 november 1922 legt Howard Carter een in de rots gehouwen trede bloot. Daaronder: het enige Egyptische koningsgraf dat vrijwel ongeschonden tot ons is gekomen. Kies een kamer.",
+    planLede:"Op 4 november 1922 legt Howard Carter een trede bloot die in de rots is gehouwen. Daaronder ligt het enige Egyptische koningsgraf dat vrijwel ongeschonden tot ons is gekomen. Kies een kamer.",
     objects:'voorwerpen', object:'voorwerp',
     searchPh:'Zoek een voorwerp…',
     all:'Alles',
@@ -1553,36 +1559,37 @@ const T = {
     fMat:'Materialen', fCarter:'Carter-nr.', fJe:'Inventaris', fCh:'Kamer',
     photo:'Foto', lic:'Licentie', src:'Bron',
     chronoEye:'Chronologie van de opgraving',
-    chronoLede:"Van de eerste trede tot het laatste voorwerp: tien jaar werk in een graf van nog geen honderdtien vierkante meter.",
+    chronoLede:"Van de eerste trede tot het laatste voorwerp: tien jaar werk in een graf van nog geen 110 vierkante meter.",
     quizLede:'Tien vragen over het graf en zijn inhoud.',
     again:'Opnieuw',
     scoreTxt:(a,b)=>`${a} / ${b} juist`,
     scoreStart:'Beantwoord de tien vragen',
-    credLede:"Alle foto's komen van Wikimedia Commons. De opnamen van Harry Burton (1922-1925) zijn publiek domein; de museumfoto's staan onder een Creative Commons-licentie en vereisen naamsvermelding van de maker, hieronder aangegeven.",
-    credFoot:"Teksten geschreven voor deze applicatie. Foto's: Wikimedia Commons, geladen vanaf de Wikimedia-servers. Bij de eerste weergave van elke afbeelding is een verbinding nodig.",
-    footNote:"De foto's laden vanaf Wikimedia Commons. Zorg voor een verbinding bij het eerste bezoek; daarna blijven ze in de cache.",
+    credLede:"Alle foto's komen van Wikimedia Commons. De opnamen van Harry Burton uit 1922-1925 zijn publiek domein. De museumfoto's staan onder een Creative Commons-licentie en vragen om naamsvermelding van de maker. Die staat hieronder.",
+    credFoot:"De teksten zijn voor deze app geschreven. De foto's komen van Wikimedia Commons en laden rechtstreeks van hun servers. Voor elke afbeelding heb je de eerste keer een verbinding nodig.",
+    footNote:"De foto's laden van Wikimedia Commons. Zorg bij je eerste bezoek voor een verbinding. Daarna blijven ze in de cache staan.",
     noPhoto:'Foto niet beschikbaar',
     navRoi:'De koning',
     roiEye:'Toetanchamon · 18e dynastie',
-    roiLede:"Een koning die op zijn negentiende stierf, door zijn opvolgers uit de koningslijsten geschrapt, en juist door die vergetelheid de bekendste van allemaal geworden. Eerst zijn namen.",
+    roiLede:"Een koning die op zijn negentiende stierf. Zijn opvolgers schrapten hem uit de koningslijsten, en juist die vergetelheid maakte hem later de bekendste van allemaal. Eerst zijn namen.",
     descend:'Afdalen in het graf',
     signsHint:'Tik om de tekens te lezen',
     treeEye:'Genealogie',
     treeSolid:'Vaststaande band', treeDash:'Betwiste band',
     treeNoFace:'Geen afbeelding',
-    treeNote:"Deze portretten zijn geen gelijkenissen: de Egyptische beeldhouwkunst volgt conventies, en het langgerekte gezicht van Achnaton berust op een theologische keuze, niet op zijn anatomie. Twee figuren hebben geen beeld omdat de uitwissing van de Amarna-periode hun afbeeldingen heeft meegenomen, en ik heb de mummie van de moeder en de twee foetussen niet getoond.",
+    treeNote:"Deze portretten zijn geen gelijkenissen. De Egyptische beeldhouwkunst volgt vaste conventies: het langgerekte gezicht van Achnaton berust op een theologische keuze, niet op zijn anatomie. Twee figuren hebben geen beeld, omdat de uitwissing van de Amarna-periode hun afbeeldingen heeft meegenomen. De mummie van de moeder en de twee foetussen worden hier niet getoond.",
 
+    swipeHint:'Veeg om te wisselen · tik om te vergroten',
     d3AIhead:'Computerbeeld',
-    d3AI:"Dit model is door kunstmatige intelligentie uit foto's gegenereerd: het is geen opmeting van het voorwerp. De verhoudingen zijn aannemelijk, maar de achterzijde, de inscripties en de details van de nemes zijn verzonnen. Van het masker bestaat tot op heden geen openbare opmeting.",
+    d3AI:"Kunstmatige intelligentie heeft dit model uit foto's gegenereerd. Het is dus geen opmeting van het voorwerp. De verhoudingen kloppen ongeveer, maar de achterzijde, de inscripties en de details van de nemes zijn verzonnen. Van het masker bestaat tot vandaag geen openbare opmeting.",
 
     navVolume:'Volume',
-    volLede:"De vier kamers van KV62 met de door egyptologen opgemeten afmetingen, in hun onderlinge ligging. Het geheel beslaat nog geen honderdtien vierkante meter — vandaar de opeenstapeling van het meubilair. De as knikt naar rechts bij het binnengaan van de grafkamer, tegen het gebruik van de 18e dynastie in.",
+    volLede:"De vier kamers van KV62, met de afmetingen die egyptologen hebben opgemeten en in hun onderlinge ligging. Samen beslaan ze nog geen 110 vierkante meter. Vandaar dat het meubilair er opeengestapeld stond. Wie naar de grafkamer loopt, buigt naar rechts af, tegen het gebruik van de 18e dynastie in.",
     volTip:'Sleep om te draaien · knijp om te zoomen · tik op een kamer',
     volTopView:'Bovenaanzicht', volSpin:'Draaien', volReset:'Herkadreren',
     volEnter:'Bekijk de voorwerpen',
     volLoading:'Volume wordt geladen…',
     volScans:'Gescande modellen',
-    volScansLede:"Vier opmetingen die hun makers op Sketchfab publiceerden. Ze laden op verzoek en verbruiken data: tik op het model dat je wilt zien.",
+    volScansLede:"Vier opmetingen die hun makers op Sketchfab hebben gepubliceerd. Ze laden pas als je erom vraagt, want ze verbruiken data. Tik op het model dat je wilt zien.",
     volOpen:'Model laden',
     d3Title:'In drie dimensies bekijken',
     d3Note:'Het model laadt vanaf Sketchfab en verbruikt mobiele data.',
@@ -1810,6 +1817,7 @@ function renderObj(id, idx){
 
   const img = o.imgs[curImg];
   setImg($('#objImg'), [img.f].concat(o.imgs.map(i => i.f)), o.name[lang]);
+  $('.hero .zoomhint').textContent = o.imgs.length > 1 ? t('swipeHint') : t('zoom');
 
   // pastilles de galerie
   const dots = $('#objDots'); dots.innerHTML = '';
@@ -1850,8 +1858,49 @@ function renderObj(id, idx){
   $('#objBack').onclick = () => { renderChamber(o.ch); show('chambre'); };
 }
 
+/* ---------- defilement des photos au doigt ---------- */
+(function swipeHero(){
+  const hero = document.querySelector('#objet .hero');
+  if (!hero) return;
+  let sx = 0, sy = 0, down = false, moved = false;
+
+  const step = dir => {
+    const o = OBJ.find(x => x.id === curObj);
+    if (!o || o.imgs.length < 2) return;
+    hero.classList.add(dir > 0 ? 'slide-l' : 'slide-r');
+    setTimeout(() => {
+      hero.classList.remove('slide-l', 'slide-r');
+      renderObj(curObj, (curImg + dir + o.imgs.length) % o.imgs.length);
+    }, 170);
+  };
+
+  hero.addEventListener('dragstart', e => e.preventDefault());
+  hero.addEventListener('pointerdown', e => {
+    down = true; moved = false; sx = e.clientX; sy = e.clientY;
+  });
+  hero.addEventListener('pointermove', e => {
+    if (down && Math.abs(e.clientX - sx) > 12) moved = true;
+  });
+  hero.addEventListener('pointercancel', () => { down = false; });
+  hero.addEventListener('pointerup', e => {
+    if (!down) return;
+    down = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+  });
+  // la fleche du clavier fait la meme chose
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('objet').classList.contains('on')) return;
+    if (document.getElementById('lb').classList.contains('on')) return;
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+  window.__heroMoved = () => moved;
+})();
+
 /* ---------- loupe ---------- */
 $('#objImg').addEventListener('click', () => {
+  if (window.__heroMoved && window.__heroMoved()) return;   // c'etait un glissement
   const src = $('#objImg').getAttribute('src');
   if (!src) return;
   $('#lbImg').src = /width=\d+/.test(src) ? src.replace(/width=\d+/, 'width=1800') : src;

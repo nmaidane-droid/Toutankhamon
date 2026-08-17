@@ -1,6 +1,6 @@
 {
   "app": "kv62",
-  "version": "kv62-v11",
+  "version": "kv62-v12",
   "date": "2026-08-17",
-  "notes": "Arbre genealogique sur cinq registres dans l ecran Le roi : grands-parents, parents, belle-famille, couple royal, enfants. Portraits Commons pour six figures, cases assumees vides pour Smenkhkare et la Dame plus jeune, aucune image de momie ni de foetus. Liens etablis en trait plein, liens debattus en pointille."
+  "notes": "Reecriture complete du neerlandais : 56 blocs narratifs et 14 textes d interface repris en redaction native (chiffres en caracteres, phrases courtes, Ay, minuscules aux noms de chambres). Defilement des photos au doigt sur les fiches objet, avec bouclage, fleches du clavier et neutralisation du glisser-deposer natif."
 }
