@@ -1,6 +1,6 @@
 {
   "app": "kv62",
-  "version": "kv62-v12",
+  "version": "kv62-v14",
   "date": "2026-08-17",
-  "notes": "Reecriture complete du neerlandais : 56 blocs narratifs et 14 textes d interface repris en redaction native (chiffres en caracteres, phrases courtes, Ay, minuscules aux noms de chambres). Defilement des photos au doigt sur les fiches objet, avec bouclage, fleches du clavier et neutralisation du glisser-deposer natif."
+  "notes": "Ecran d entree : la lampe torche revient mais son voile est masque sur la bande haute, qui reste eclairee en permanence. Le halo ne peut plus monter au-dessus de 20 pour cent de la hauteur, les gestes nes sur le selecteur de langue sont ignores, et le selecteur est agrandi sur fond opaque au premier plan."
 }

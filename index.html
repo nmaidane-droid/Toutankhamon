@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .screen.on{display:block;animation:fade .45s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* ---------- seuil / torche ---------- */
+/* ---------- seuil ---------- */
 #seuil{position:relative;height:100dvh;overflow:hidden;padding:0;display:none;
   touch-action:none;
   background:
@@ -65,29 +65,51 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     #241B12}
 #seuil.on{display:block}
 #seuilPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  filter:sepia(.35) contrast(1.06) brightness(.92)}
-#veil{position:absolute;inset:0;pointer-events:none;transition:opacity .6s;
+  filter:sepia(.30) contrast(1.05) brightness(.88);z-index:0}
+
+/* La lampe : voile sombre perce d'un halo qui suit le doigt.
+   Le masque l'efface sur les 9 premiers rem, de sorte que la bande du
+   selecteur de langue n'est jamais assombrie ni recouverte. */
+#veil{position:absolute;inset:0;pointer-events:none;z-index:1;
   background:
-   radial-gradient(circle var(--tr,34vmin) at var(--tx,50%) var(--ty,42%),
-     rgba(16,13,10,0) 0%,rgba(16,13,10,.08) 38%,rgba(16,13,10,.72) 66%,
-     rgba(16,13,10,.97) 84%,var(--bitume) 100%)}
-#glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.75;
-  background:radial-gradient(circle 26vmin at var(--tx,50%) var(--ty,42%),
-    rgba(240,196,104,.42) 0%,rgba(235,175,70,.14) 45%,rgba(230,180,80,0) 72%)}
+   radial-gradient(circle var(--tr,32vmin) at var(--tx,50%) var(--ty,52%),
+     rgba(16,13,10,0) 0%,rgba(16,13,10,.08) 38%,rgba(16,13,10,.70) 66%,
+     rgba(16,13,10,.95) 84%,var(--bitume) 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 3.2rem,rgba(0,0,0,.7) 7rem,#000 13rem,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 3.2rem,rgba(0,0,0,.7) 7rem,#000 13rem,#000 100%)}
+#glow{position:absolute;inset:0;pointer-events:none;z-index:1;
+  mix-blend-mode:screen;opacity:.7;
+  background:radial-gradient(circle 24vmin at var(--tx,50%) var(--ty,52%),
+    rgba(240,196,104,.38) 0%,rgba(235,175,70,.12) 45%,rgba(230,180,80,0) 72%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 3.2rem,rgba(0,0,0,.7) 7rem,#000 13rem,#000 100%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 3.2rem,rgba(0,0,0,.7) 7rem,#000 13rem,#000 100%)}
+
+/* Assombrissement fixe : la bande haute pour le selecteur, la bande basse
+   pour le titre et le bouton. Passe par-dessus la lampe. */
+#seuilShade{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(180deg,rgba(16,13,10,.80) 0%,rgba(16,13,10,.30) 11%,
+      rgba(16,13,10,0) 24%,rgba(16,13,10,0) 52%,
+      rgba(16,13,10,.42) 68%,rgba(16,13,10,.90) 84%,var(--bitume) 100%)}
+.hint{font-family:var(--util);text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;
+  color:var(--or);opacity:.85;margin-bottom:1.4rem;animation:puls 2.6s ease-in-out infinite}
+@keyframes puls{0%,100%{opacity:.35}50%{opacity:.95}}
 #seuilTxt{position:absolute;left:0;right:0;bottom:calc(3rem + var(--safeB));
   text-align:center;padding:0 1.6rem;z-index:3}
 #seuilTxt h1{font-family:var(--disp);font-size:clamp(2rem,10vw,3.4rem);margin:0 0 .1em;
   letter-spacing:.12em;color:var(--albatre);text-shadow:0 2px 30px rgba(0,0,0,.9)}
 #seuilTxt .sub{font-size:.95rem;color:var(--albatre-dim);margin:0 auto 1.8rem;max-width:30ch;
   text-shadow:0 2px 18px rgba(0,0,0,.9)}
-.hint{font-family:var(--util);text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;
-  color:var(--or);opacity:.85;margin-bottom:1.5rem;animation:puls 2.6s ease-in-out infinite}
-@keyframes puls{0%,100%{opacity:.35}50%{opacity:.95}}
 .enter{display:inline-block;font-family:var(--util);text-transform:uppercase;
   letter-spacing:.2em;font-size:.95rem;font-weight:500;color:var(--bitume);
   background:linear-gradient(180deg,var(--or-clair),var(--or));
   padding:.85rem 2.4rem;border-radius:999px;box-shadow:0 6px 30px rgba(200,169,59,.28)}
-.lang-seuil{position:absolute;top:calc(1rem + var(--safeT));right:1rem;z-index:4}
+.lang-seuil{position:absolute;top:calc(1rem + var(--safeT));right:1rem;z-index:6}
+.lang-seuil .lang{background:rgba(16,13,10,.72);backdrop-filter:blur(8px);
+  border-color:rgba(200,169,59,.65)}
+.lang-seuil .lang button{padding:.42rem .85rem;font-size:.78rem;color:var(--albatre)}
+.lang-seuil .lang button[aria-pressed=true]{color:var(--bitume)}
+.lang-seuil{touch-action:auto}
 
 /* ---------- barre haute ---------- */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.7rem;
@@ -408,6 +430,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <img id="seuilPhoto" alt="">
   <div id="veil"></div>
   <div id="glow"></div>
+  <div id="seuilShade"></div>
   <div class="lang-seuil">
     <div class="lang" role="group" aria-label="Langue">
       <button data-lang="fr" aria-pressed="true">FR</button>
@@ -1644,29 +1667,36 @@ function setImg(el, files, alt, noPlaceholder){
 }
 
 /* =====================================================================
-   TORCHE (écran d'entrée)
+   ÉCRAN D'ENTRÉE
    ===================================================================== */
-(function torch(){
+(function seuil(){
   const s = $('#seuil'), veil = $('#veil'), glow = $('#glow');
+  let moved = false;
+
   const move = (x, y) => {
     const r = s.getBoundingClientRect();
-    const px = ((x - r.left) / r.width * 100).toFixed(1) + '%';
-    const py = ((y - r.top) / r.height * 100).toFixed(1) + '%';
-    veil.style.setProperty('--tx', px); veil.style.setProperty('--ty', py);
-    glow.style.setProperty('--tx', px); glow.style.setProperty('--ty', py);
+    const px = (x - r.left) / r.width * 100;
+    // le halo ne monte jamais dans la bande du selecteur de langue
+    const py = Math.max(20, Math.min(88, (y - r.top) / r.height * 100));
+    [veil, glow].forEach(el => {
+      el.style.setProperty('--tx', px.toFixed(1) + '%');
+      el.style.setProperty('--ty', py.toFixed(1) + '%');
+    });
+    if (!moved) {
+      moved = true;
+      const hint = document.querySelector('#seuilTxt .hint');
+      if (hint) { hint.style.animation = 'none'; hint.style.opacity = '.3'; }
+    }
   };
-  let moved = false;
-  const firstMove = () => {
-    if (moved) return;
-    moved = true;
-    const hint = document.querySelector('#seuilTxt .hint');
-    if (hint) hint.style.animation = 'none', hint.style.opacity = '.3';
-  };
-  s.addEventListener('pointermove', e => { firstMove(); move(e.clientX, e.clientY); });
-  s.addEventListener('pointerdown', e => { firstMove(); move(e.clientX, e.clientY); });
+
+  // on ignore les gestes qui naissent sur le selecteur de langue
+  const fromLang = e => !!(e.target.closest && e.target.closest('.lang-seuil'));
+  s.addEventListener('pointermove', e => { if (!fromLang(e)) move(e.clientX, e.clientY); });
+  s.addEventListener('pointerdown', e => { if (!fromLang(e)) move(e.clientX, e.clientY); });
   s.addEventListener('touchmove', e => {
-    if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+    if (e.touches[0] && !fromLang(e)) move(e.touches[0].clientX, e.touches[0].clientY);
   }, {passive:true});
+
   setImg($('#seuilPhoto'), [
     'Burton Tutankhamun tomb photographs 1 009.jpg',
     'The Moment Carter Opens the Shrine.jpg',
