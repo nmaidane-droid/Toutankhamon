@@ -1,6 +1,6 @@
 {
   "app": "kv62",
-  "version": "kv62-v14",
+  "version": "kv62-v15",
   "date": "2026-08-17",
-  "notes": "Ecran d entree : la lampe torche revient mais son voile est masque sur la bande haute, qui reste eclairee en permanence. Le halo ne peut plus monter au-dessus de 20 pour cent de la hauteur, les gestes nes sur le selecteur de langue sont ignores, et le selecteur est agrandi sur fond opaque au premier plan."
+  "notes": "Toutes les dates anterieures a notre ere portent desormais leur marqueur : avant notre ere en francais, v.Chr. en neerlandais. Quatre mentions corrigees dans la fiche d identite et la biographie."
 }
