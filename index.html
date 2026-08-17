@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KV62 — Les trésors de Toutânkhamon</title>
+<meta name="description" content="Exploration interactive de la tombe de Toutânkhamon, chambre par chambre. Bilingue français / néerlandais.">
+<meta name="theme-color" content="#100D0A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&family=Spectral:ital,wght@0,300;0,400;0,600;1,300&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bitume:#100D0A;
+  --bitume2:#1A1510;
+  --bitume3:#241D16;
+  --albatre:#E9E0CC;
+  --albatre-dim:#A8A08E;
+  --or:#C8A93B;
+  --or-clair:#E5C766;
+  --faience:#3E8E93;
+  --cornaline:#A94C34;
+  --lapis:#2C4C80;
+  --disp:'Julius Sans One',Georgia,serif;
+  --body:'Spectral',Georgia,serif;
+  --util:'Barlow Condensed','Arial Narrow',sans-serif;
+  --safeT:env(safe-area-inset-top,0px);
+  --safeB:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bitume);color:var(--albatre)}
+body{font-family:var(--body);font-weight:300;line-height:1.62;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
+
+/* ---------- utilitaires typo ---------- */
+.eyebrow{font-family:var(--util);text-transform:uppercase;letter-spacing:.22em;
+  font-size:.72rem;font-weight:500;color:var(--or);margin:0 0 .5rem}
+.disp{font-family:var(--disp);letter-spacing:.06em;line-height:1.15;font-weight:400}
+.meta{font-family:var(--util);text-transform:uppercase;letter-spacing:.14em;
+  font-size:.74rem;color:var(--albatre-dim)}
+.rule{height:1px;background:linear-gradient(90deg,var(--or),transparent);border:0;margin:1.6rem 0}
+
+/* ---------- écrans ---------- */
+.screen{display:none;min-height:100dvh;padding-bottom:calc(5.2rem + var(--safeB))}
+.screen.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- seuil / torche ---------- */
+#seuil{position:relative;height:100dvh;overflow:hidden;padding:0;display:none}
+#seuil.on{display:block}
+#seuilPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:sepia(.35) contrast(1.06) brightness(.92)}
+#veil{position:absolute;inset:0;pointer-events:none;transition:opacity .6s;
+  background:
+   radial-gradient(circle var(--tr,34vmin) at var(--tx,50%) var(--ty,42%),
+     rgba(16,13,10,0) 0%,rgba(16,13,10,.08) 38%,rgba(16,13,10,.72) 66%,
+     rgba(16,13,10,.97) 84%,var(--bitume) 100%)}
+#glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:radial-gradient(circle 20vmin at var(--tx,50%) var(--ty,42%),
+    rgba(230,180,80,.30) 0%,rgba(230,180,80,0) 70%)}
+#seuilTxt{position:absolute;left:0;right:0;bottom:calc(3rem + var(--safeB));
+  text-align:center;padding:0 1.6rem;z-index:3}
+#seuilTxt h1{font-family:var(--disp);font-size:clamp(2rem,10vw,3.4rem);margin:0 0 .1em;
+  letter-spacing:.12em;color:var(--albatre);text-shadow:0 2px 30px rgba(0,0,0,.9)}
+#seuilTxt .sub{font-size:.95rem;color:var(--albatre-dim);margin:0 auto 1.8rem;max-width:30ch;
+  text-shadow:0 2px 18px rgba(0,0,0,.9)}
+.hint{font-family:var(--util);text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;
+  color:var(--or);opacity:.85;margin-bottom:1.5rem;animation:puls 2.6s ease-in-out infinite}
+@keyframes puls{0%,100%{opacity:.35}50%{opacity:.95}}
+.enter{display:inline-block;font-family:var(--util);text-transform:uppercase;
+  letter-spacing:.2em;font-size:.95rem;font-weight:500;color:var(--bitume);
+  background:linear-gradient(180deg,var(--or-clair),var(--or));
+  padding:.85rem 2.4rem;border-radius:999px;box-shadow:0 6px 30px rgba(200,169,59,.28)}
+.lang-seuil{position:absolute;top:calc(1rem + var(--safeT));right:1rem;z-index:4}
+
+/* ---------- barre haute ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.7rem;
+  padding:calc(.65rem + var(--safeT)) 1rem .65rem;
+  background:rgba(16,13,10,.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(200,169,59,.18)}
+.top .back{font-family:var(--util);text-transform:uppercase;letter-spacing:.14em;
+  font-size:.78rem;color:var(--or);padding:.3rem .1rem}
+.top .ttl{font-family:var(--disp);font-size:.98rem;letter-spacing:.1em;
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang{display:flex;border:1px solid rgba(200,169,59,.38);border-radius:999px;overflow:hidden}
+.lang button{font-family:var(--util);font-size:.72rem;letter-spacing:.12em;
+  padding:.26rem .6rem;color:var(--albatre-dim);text-transform:uppercase}
+.lang button[aria-pressed=true]{background:var(--or);color:var(--bitume);font-weight:600}
+
+.wrap{padding:1.5rem 1.15rem 0;max-width:760px;margin:0 auto}
+
+/* ---------- plan / chambres ---------- */
+.lede{font-size:1.02rem;color:var(--albatre-dim);margin:0 0 1.9rem}
+.lede b{color:var(--albatre);font-weight:400}
+.chamber{position:relative;display:block;width:100%;text-align:left;margin-bottom:1.15rem;
+  border:1px solid rgba(200,169,59,.22);border-radius:3px;overflow:hidden;background:var(--bitume2)}
+.chamber .ph{position:relative;height:170px;overflow:hidden;background:var(--bitume3)}
+.chamber .ph img{width:100%;height:100%;object-fit:cover;
+  filter:sepia(.34) contrast(1.05) brightness(.72);transition:transform .8s,filter .8s}
+.chamber:hover .ph img,.chamber:focus-visible .ph img{transform:scale(1.05);filter:sepia(.2) brightness(.86)}
+.chamber .ph::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(16,13,10,.25),rgba(16,13,10,.9))}
+.chamber .cap{position:absolute;left:0;right:0;bottom:0;padding:.9rem 1rem;z-index:2}
+.chamber h2{font-family:var(--disp);font-size:1.42rem;letter-spacing:.09em;margin:0 0 .2rem}
+.chamber .cnt{font-family:var(--util);text-transform:uppercase;letter-spacing:.16em;
+  font-size:.7rem;color:var(--or)}
+.chamber .txt{padding:.95rem 1rem 1.1rem;font-size:.9rem;color:var(--albatre-dim);margin:0}
+
+/* ---------- grille objets ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.3rem}
+.chip{font-family:var(--util);text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;
+  padding:.34rem .8rem;border:1px solid rgba(200,169,59,.3);border-radius:999px;
+  color:var(--albatre-dim)}
+.chip[aria-pressed=true]{background:var(--or);color:var(--bitume);border-color:var(--or);font-weight:600}
+.search{width:100%;font-family:var(--body);font-size:.95rem;color:var(--albatre);
+  background:var(--bitume2);border:1px solid rgba(200,169,59,.22);border-radius:3px;
+  padding:.6rem .8rem;margin:0 0 1rem}
+.search::placeholder{color:#6E675B}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;border:1px solid rgba(200,169,59,.2);border-radius:3px;
+  overflow:hidden;background:var(--bitume2);text-align:left}
+.card .ph{position:relative;aspect-ratio:3/4;background:var(--bitume3);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .ph img{transform:scale(1.06)}
+.card .lab{padding:.6rem .65rem .75rem}
+.card h3{font-family:var(--disp);font-size:.9rem;letter-spacing:.05em;margin:0 0 .18rem;line-height:1.3}
+.card .mat{font-family:var(--util);text-transform:uppercase;letter-spacing:.12em;
+  font-size:.63rem;color:var(--or);opacity:.85}
+.ph.fail{display:flex;align-items:center;justify-content:center;padding:.8rem;
+  background:repeating-linear-gradient(135deg,var(--bitume2),var(--bitume2) 8px,var(--bitume3) 8px,var(--bitume3) 16px)}
+.hero.fail{min-height:38dvh;display:flex;align-items:center;justify-content:center;
+  background:repeating-linear-gradient(135deg,var(--bitume2),var(--bitume2) 8px,var(--bitume3) 8px,var(--bitume3) 16px)}
+.hero.fail .zoomhint{display:none}
+.failmsg{font-family:var(--util);text-transform:uppercase;letter-spacing:.14em;
+  font-size:.7rem;color:var(--or);text-align:center;line-height:1.5;padding:1rem}
+.empty{padding:2.5rem 0;text-align:center;color:var(--albatre-dim);font-size:.92rem}
+
+/* ---------- fiche objet ---------- */
+.hero{position:relative;background:var(--bitume2);border:1px solid rgba(200,169,59,.2);
+  border-radius:3px;overflow:hidden;margin-bottom:1.1rem}
+.hero img{width:100%;max-height:66dvh;object-fit:contain;background:#0A0806}
+.hero .zoomhint{position:absolute;right:.55rem;bottom:.55rem;font-family:var(--util);
+  text-transform:uppercase;letter-spacing:.12em;font-size:.62rem;color:var(--albatre-dim);
+  background:rgba(16,13,10,.8);padding:.22rem .55rem;border-radius:2px}
+.dots{display:flex;gap:.4rem;justify-content:center;margin:.75rem 0 1.3rem}
+.dots button{width:8px;height:8px;border-radius:50%;background:rgba(200,169,59,.28)}
+.dots button[aria-pressed=true]{background:var(--or);transform:scale(1.35)}
+.obj-title{font-family:var(--disp);font-size:clamp(1.5rem,6.5vw,2.1rem);letter-spacing:.07em;
+  margin:0 0 .35rem}
+.obj-sub{font-family:var(--body);font-style:italic;color:var(--albatre-dim);font-size:.95rem;margin:0 0 1.2rem}
+.obj-txt{font-size:1.02rem;margin:0 0 1.5rem}
+.facts{border-top:1px solid rgba(200,169,59,.22);margin:0 0 1.4rem}
+.fact{display:flex;gap:1rem;padding:.62rem 0;border-bottom:1px solid rgba(200,169,59,.12)}
+.fact dt{flex:0 0 8.5rem;font-family:var(--util);text-transform:uppercase;letter-spacing:.13em;
+  font-size:.7rem;color:var(--or);padding-top:.15rem}
+.fact dd{margin:0;font-size:.92rem;color:var(--albatre)}
+.credit{font-size:.78rem;color:#7D7668;line-height:1.6;border-left:2px solid rgba(200,169,59,.3);
+  padding-left:.8rem;margin:0 0 1.6rem}
+.credit a{color:var(--faience)}
+.nav-obj{display:flex;gap:.6rem;margin-bottom:2rem}
+.nav-obj button{flex:1;font-family:var(--util);text-transform:uppercase;letter-spacing:.14em;
+  font-size:.74rem;padding:.75rem .5rem;border:1px solid rgba(200,169,59,.3);border-radius:3px;
+  color:var(--albatre-dim)}
+.nav-obj button:disabled{opacity:.3}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:60;background:#080605;display:none;
+  align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100dvh;object-fit:contain}
+#lb .close{position:absolute;top:calc(.8rem + var(--safeT));right:1rem;font-family:var(--util);
+  text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:var(--or);
+  background:rgba(16,13,10,.8);padding:.4rem .9rem;border-radius:999px}
+
+/* ---------- chronologie ---------- */
+.tl{position:relative;padding-left:1.5rem;margin-top:.4rem}
+.tl::before{content:'';position:absolute;left:4px;top:.5rem;bottom:.5rem;width:1px;
+  background:linear-gradient(180deg,transparent,var(--or) 12%,var(--or) 88%,transparent)}
+.ev{position:relative;margin-bottom:2.1rem}
+.ev::before{content:'';position:absolute;left:-1.5rem;top:.45rem;width:9px;height:9px;
+  border-radius:50%;background:var(--bitume);border:1px solid var(--or)}
+.ev.key::before{background:var(--or);box-shadow:0 0 0 4px rgba(200,169,59,.18)}
+.ev .date{font-family:var(--util);text-transform:uppercase;letter-spacing:.18em;
+  font-size:.72rem;color:var(--or);margin-bottom:.25rem}
+.ev h3{font-family:var(--disp);font-size:1.12rem;letter-spacing:.05em;margin:0 0 .4rem}
+.ev p{margin:0 0 .8rem;font-size:.94rem;color:var(--albatre-dim)}
+.ev .ph{border:1px solid rgba(200,169,59,.2);border-radius:3px;overflow:hidden;background:var(--bitume2)}
+.ev .ph img{width:100%;filter:sepia(.3) contrast(1.04)}
+
+/* ---------- quiz ---------- */
+.q{border:1px solid rgba(200,169,59,.22);border-radius:3px;background:var(--bitume2);
+  padding:1.1rem;margin-bottom:1rem}
+.q .num{font-family:var(--util);text-transform:uppercase;letter-spacing:.18em;
+  font-size:.68rem;color:var(--or);margin-bottom:.4rem}
+.q h3{font-family:var(--body);font-weight:400;font-size:1.04rem;margin:0 0 .9rem;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;font-size:.93rem;padding:.6rem .75rem;
+  border:1px solid rgba(200,169,59,.2);border-radius:2px;margin-bottom:.45rem;color:var(--albatre)}
+.opt.good{border-color:var(--faience);background:rgba(62,142,147,.16);color:#BFE3E4}
+.opt.bad{border-color:var(--cornaline);background:rgba(169,76,52,.16);color:#E8B8A9}
+.q .why{font-size:.86rem;color:var(--albatre-dim);margin:.7rem 0 0;
+  border-left:2px solid var(--or);padding-left:.7rem;display:none}
+.q.done .why{display:block}
+.score{text-align:center;font-family:var(--disp);font-size:1.3rem;letter-spacing:.08em;
+  padding:1.4rem;border:1px solid var(--or);border-radius:3px;margin-bottom:1.5rem}
+
+/* ---------- crédits ---------- */
+.cr{border-bottom:1px solid rgba(200,169,59,.13);padding:.75rem 0;font-size:.84rem}
+.cr b{font-weight:400;color:var(--albatre);display:block}
+.cr span{color:#7D7668}
+.cr a{color:var(--faience);word-break:break-word}
+
+/* ---------- barre basse ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
+  background:rgba(16,13,10,.96);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(200,169,59,.2);padding-bottom:var(--safeB)}
+.tabs button{flex:1;padding:.7rem .2rem .75rem;font-family:var(--util);text-transform:uppercase;
+  letter-spacing:.1em;font-size:.66rem;color:var(--albatre-dim);position:relative}
+.tabs button[aria-pressed=true]{color:var(--or)}
+.tabs button[aria-pressed=true]::before{content:'';position:absolute;top:0;left:22%;right:22%;
+  height:2px;background:var(--or)}
+.tabs.hide{display:none}
+
+.foot{text-align:center;font-size:.76rem;color:#645E53;padding:2.5rem 1rem 1rem}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SEUIL ================= -->
+<section id="seuil" class="on" aria-label="Entrée de la tombe">
+  <img id="seuilPhoto" alt="">
+  <div id="veil"></div>
+  <div id="glow"></div>
+  <div class="lang-seuil">
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-lang="fr" aria-pressed="true">FR</button>
+      <button data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+  </div>
+  <div id="seuilTxt">
+    <p class="eyebrow" data-t="kv">KV62 · Vallée des Rois</p>
+    <h1 class="disp" data-t="title">Toutânkhamon</h1>
+    <p class="sub" data-t="tagline"></p>
+    <p class="hint" data-t="hint"></p>
+    <button class="enter" id="enterBtn" data-t="enter"></button>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="plan" class="screen" aria-label="Les chambres">
+  <header class="top">
+    <span class="ttl disp" data-t="navPlan"></span>
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-lang="fr" aria-pressed="true">FR</button>
+      <button data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="eyebrow" data-t="kv"></p>
+    <p class="lede" data-t="planLede"></p>
+    <div id="chambers"></div>
+    <p class="foot" data-t="footNote"></p>
+  </div>
+</section>
+
+<!-- ================= CHAMBRE ================= -->
+<section id="chambre" class="screen" aria-label="Chambre">
+  <header class="top">
+    <button class="back" data-go="plan" data-t="back"></button>
+    <span class="ttl disp" id="chTitle"></span>
+  </header>
+  <div class="wrap">
+    <p class="lede" id="chLede"></p>
+    <input class="search" id="q" type="search" autocomplete="off">
+    <div class="tools" id="mats"></div>
+    <div class="grid" id="objGrid"></div>
+    <p class="empty" id="noRes" hidden data-t="noRes"></p>
+  </div>
+</section>
+
+<!-- ================= OBJET ================= -->
+<section id="objet" class="screen" aria-label="Objet">
+  <header class="top">
+    <button class="back" id="objBack" data-t="back"></button>
+    <span class="ttl disp" id="objTop"></span>
+  </header>
+  <div class="wrap">
+    <div class="hero">
+      <img id="objImg" alt="">
+      <span class="zoomhint" data-t="zoom"></span>
+    </div>
+    <div class="dots" id="objDots"></div>
+    <h1 class="obj-title" id="objName"></h1>
+    <p class="obj-sub" id="objSub"></p>
+    <p class="obj-txt" id="objDesc"></p>
+    <dl class="facts" id="objFacts"></dl>
+    <p class="credit" id="objCredit"></p>
+    <div class="nav-obj">
+      <button id="prevObj" data-t="prev"></button>
+      <button id="nextObj" data-t="next"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHRONOLOGIE ================= -->
+<section id="chrono" class="screen" aria-label="Chronologie">
+  <header class="top">
+    <span class="ttl disp" data-t="navChrono"></span>
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-lang="fr" aria-pressed="true">FR</button>
+      <button data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="eyebrow" data-t="chronoEye"></p>
+    <p class="lede" data-t="chronoLede"></p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" class="screen" aria-label="Quiz">
+  <header class="top">
+    <span class="ttl disp" data-t="navQuiz"></span>
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-lang="fr" aria-pressed="true">FR</button>
+      <button data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="lede" data-t="quizLede"></p>
+    <div class="score" id="score"></div>
+    <div id="qList"></div>
+    <button class="chip" id="resetQuiz" style="margin-bottom:2rem" data-t="again"></button>
+  </div>
+</section>
+
+<!-- ================= CRÉDITS ================= -->
+<section id="credits" class="screen" aria-label="Crédits">
+  <header class="top">
+    <span class="ttl disp" data-t="navCred"></span>
+    <div class="lang" role="group" aria-label="Langue">
+      <button data-lang="fr" aria-pressed="true">FR</button>
+      <button data-lang="nl" aria-pressed="false">NL</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="lede" data-t="credLede"></p>
+    <div id="credList"></div>
+    <p class="foot" data-t="credFoot"></p>
+  </div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true">
+  <button class="close" id="lbClose" data-t="close"></button>
+  <img id="lbImg" alt="">
+</div>
+
+<nav class="tabs hide" id="tabs" aria-label="Navigation">
+  <button data-go="plan" aria-pressed="true" data-t="navPlan"></button>
+  <button data-go="chrono" aria-pressed="false" data-t="navChrono"></button>
+  <button data-go="quiz" aria-pressed="false" data-t="navQuiz"></button>
+  <button data-go="credits" aria-pressed="false" data-t="navCred"></button>
+</nav>
+
+<script>
+/* =====================================================================
+   KV62 — Les trésors de Toutânkhamon
+   Photos : Wikimedia Commons, chargées via Special:FilePath
+   ===================================================================== */
+
+const F = (n, w = 1000) =>
+  'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(n) + '?width=' + w;
+const PAGE = n => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(n.replace(/ /g,'_'));
+
+/* ---------- licences ---------- */
+const LIC = {
+  pd:    {fr:'Domaine public',                 nl:'Publiek domein'},
+  pdm:   {fr:'Public Domain Mark 1.0',         nl:'Public Domain Mark 1.0'},
+  by2:   {fr:'CC BY-SA 2.0',                   nl:'CC BY-SA 2.0'},
+  by3:   {fr:'CC BY-SA 3.0',                   nl:'CC BY-SA 3.0'},
+  by4:   {fr:'CC BY-SA 4.0',                   nl:'CC BY-SA 4.0'}
+};
+
+/* ---------- chambres ---------- */
+const CHAMBERS = [
+  {
+    id:'anti',
+    name:{fr:'Antichambre',nl:'Voorkamer'},
+    cover:'Tutankhamun tomb photographs 3 154.jpg',
+    lede:{
+      fr:"Première pièce atteinte, le 26 novembre 1922. Carter perce un trou dans la porte scellée, glisse une bougie et distingue un entassement de meubles dorés, de lits d'apparat et de chars démontés. À la question de Carnarvon lui demandant s'il voyait quelque chose, il ne trouve que trois mots : des merveilles.",
+      nl:"De eerste kamer, bereikt op 26 november 1922. Carter maakte een gat in de verzegelde deur, stak er een kaars doorheen en zag een opeenhoping van verguld meubilair, pronkbedden en gedemonteerde strijdwagens. Toen Carnarvon vroeg of hij iets zag, vond hij maar drie woorden: wonderlijke dingen."
+    }
+  },
+  {
+    id:'annexe',
+    name:{fr:'Annexe',nl:'Bijkamer'},
+    cover:'King Tutankhamun\u2019s tomb goods curved box DSC 0878 (43891950930).jpg',
+    lede:{
+      fr:"Un cagibi de moins de quatre mètres sur deux, atteint par un trou percé dans la paroi de l'antichambre. Les pilleurs de l'Antiquité y ont tout renversé : plus de deux mille objets empilés dans le désordre, huiles, vins, jeux, vêtements, armes. Quatre plateaux de senet y dormaient sous les décombres. Carter mit trois saisons à la vider.",
+      nl:"Een berghok van nog geen vier bij twee meter, bereikbaar via een gat in de wand van de voorkamer. Grafrovers uit de oudheid hadden alles omgegooid: ruim tweeduizend voorwerpen door elkaar — oliën, wijn, spellen, kleding, wapens. Vier senet-borden lagen er onder het puin. Carter had drie seizoenen nodig om de kamer leeg te halen."
+    }
+  },
+  {
+    id:'funeraire',
+    name:{fr:'Chambre funéraire',nl:'Grafkamer'},
+    cover:'The Moment Carter Opens the Shrine.jpg',
+    lede:{
+      fr:"Ouverte le 16 février 1923. Quatre chapelles dorées emboîtées y occupent presque tout le volume, laissant à peine de quoi se glisser le long des parois. À l'intérieur : le sarcophage de quartzite, puis les trois cercueils, puis le masque. C'est la seule pièce peinte de la tombe : sur le mur nord, le successeur A\u00FF, vêtu de la peau de panthère, accomplit sur la momie le rite de l'ouverture de la bouche.",
+      nl:"Geopend op 16 februari 1923. Vier in elkaar geschoven vergulde schrijnen vulden bijna de hele ruimte; er was nauwelijks plaats om er langs te schuiven. Daarbinnen: de quartsieten sarcofaag, dan de drie kisten, dan het masker. Dit is de enige beschilderde kamer van het graf: op de noordmuur voltrekt opvolger A\u00FF, gekleed in een panterhuid, aan de mummie het ritueel van de mondopening."
+    }
+  },
+  {
+    id:'tresor',
+    name:{fr:'Le Trésor',nl:'De Schatkamer'},
+    cover:'Anubis-shrine (cropped).jpg',
+    lede:{
+      fr:"Une petite pièce ouvrant sur la chambre funéraire, gardée par Anubis couché sur son coffre, museau tourné vers l'entrée. Elle abrite la chapelle canope et ses quatre déesses, les barques modèles, les ouchebtis et les cercueils miniatures des viscères.",
+      nl:"Een kleine ruimte naast de grafkamer, bewaakt door Anubis, liggend op zijn schrijn met de snuit naar de ingang. Hier stonden de canopenschrijn met haar vier godinnen, de modelboten, de oesjabti's en de miniatuurkistjes voor de ingewanden."
+    }
+  }
+];
+
+/* ---------- matériaux (filtres) ---------- */
+const MATS = {
+  or:      {fr:'Or',           nl:'Goud'},
+  bois:    {fr:'Bois',         nl:'Hout'},
+  albatre: {fr:'Albâtre',      nl:'Albast'},
+  pierre:  {fr:'Pierre',       nl:'Steen'},
+  faience: {fr:'Faïence',      nl:'Faience'},
+  argent:  {fr:'Argent',       nl:'Zilver'},
+  gemme:   {fr:'Pierres dures',nl:'Halfedelsteen'}
+};
+
+/* ---------- objets ---------- */
+const OBJ = [
+/* ============ ANTICHAMBRE ============ */
+{
+  id:'trone', ch:'anti',
+  name:{fr:'Le trône doré',nl:'De gouden troon'},
+  sub:{fr:'Bois plaqué d\u2019or, argent, faïence, verre et pierres dures',
+       nl:'Hout met goudfolie, zilver, faience, glas en halfedelstenen'},
+  desc:{
+    fr:"Retrouvé sous l'un des lits rituels, le trône porte au dossier la scène la plus intime de tout le mobilier royal : la reine Ânkhesenamon oint son époux d'un parfum, sous les rayons du disque solaire Aton qui se terminent en petites mains. Les cartouches gravés dessus hésitent encore entre les deux noms du roi, Toutânkhaton et Toutânkhamon — le trône date de la charnière exacte où l'Égypte abandonne l'hérésie amarnienne.",
+    nl:"De troon werd onder een van de rituele bedden teruggevonden. Op de rugleuning staat het intiemste tafereel van het hele koninklijke meubilair: koningin Anchesenamon zalft haar echtgenoot met parfum, onder de stralen van de zonneschijf Aton die in kleine handjes eindigen. De gegraveerde cartouches aarzelen nog tussen de twee namen van de koning, Toetanchaton en Toetanchamon — de troon dateert precies van het kantelpunt waarop Egypte de Amarna-ketterij verliet."
+  },
+  mats:['or','bois','argent','gemme'],
+  carter:'91', je:'JE 62028',
+  imgs:[
+    {f:'\u00C4gyptisches Museum Kairo 2019-11-09 Tutanchamun Grabschatz 01.jpg', by:'Olaf Tausch', lic:'by4'},
+    {f:'Respaldo del trono de oro de Tutankam\u00F3n.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Tutankhamun chair, 18th dynasty, Cairo museum.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Tutankhamun tomb photographs 3 154.jpg', by:'Harry Burton, 1922–23', lic:'pdm'}
+  ]
+},
+{
+  id:'gardiens', ch:'anti',
+  name:{fr:'Les gardiens du Ka',nl:'De Ka-wachters'},
+  sub:{fr:'Bois enduit de résine noire, or, bronze',nl:'Hout met zwarte hars, goud, brons'},
+  desc:{
+    fr:"Deux statues grandeur nature, peau noircie de résine et parures dorées, se faisaient face de part et d'autre de la porte murée de la chambre funéraire. Elles représentent le ka du roi — son double vital — armé d'une masse et d'un bâton. L'une porte le némès rayé, l'autre la coiffe khat. Pendant trois mois, elles ont monté la garde devant Carter avant qu'il n'ose abattre la cloison.",
+    nl:"Twee levensgrote beelden, met hars zwartgemaakte huid en vergulde sieraden, stonden tegenover elkaar aan weerszijden van de dichtgemetselde deur van de grafkamer. Ze verbeelden de ka van de koning — zijn levensdubbel — gewapend met een knots en een staf. De ene draagt de gestreepte nemes, de andere de chat-hoofddoek. Drie maanden lang hielden ze de wacht voor Carter, tot hij de wand durfde neer te halen."
+  },
+  mats:['bois','or'],
+  carter:'22 · 29', je:'JE 60707',
+  imgs:[
+    {f:'\u00C9gypte, Le Caire, Mus\u00E9e des Antiquit\u00E9s \u00C9gyptiennes, Gardien trouv\u00E9 dans la tombe de Tout\u00E2nkhamon (49593653802).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Tutankhamon Royal Ka (Sentry) (9797278175).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'Cairo. Museum. Statue of Tutankhamun, royal headress LOC matpc.00436.jpg', by:'Matson Photo Service — Library of Congress', lic:'pd'},
+    {f:'Tutankhamun tomb photographs 4 280.jpg', by:'Harry Burton, 1922–23', lic:'pdm'}
+  ]
+},
+{
+  id:'coffre', ch:'anti',
+  name:{fr:'Le coffre peint',nl:'De beschilderde kist'},
+  sub:{fr:'Bois stuqué et peint',nl:'Hout met gips en beschildering'},
+  desc:{
+    fr:"Carter le tenait pour l'un des plus grands chefs-d'œuvre de la peinture égyptienne. Sur les grands côtés, le roi lance son char contre les Nubiens puis contre les Syriens ; sur les couvercles, il chasse le lion et l'autruche. Les figures sont peintes à une finesse de miniature — certains chevaux mesurent moins d'un centimètre. À l'intérieur, on trouva des sandales, des vêtements d'enfant et un appuie-tête.",
+    nl:"Carter beschouwde dit als een van de grootste meesterwerken van de Egyptische schilderkunst. Op de lange zijden stormt de koning met zijn wagen op de Nubiërs en daarna op de Syriërs af; op de deksels jaagt hij op leeuw en struisvogel. De figuren zijn met miniatuurfijnheid geschilderd — sommige paarden zijn nog geen centimeter groot. Binnenin lagen sandalen, kinderkleding en een hoofdsteun."
+  },
+  mats:['bois'],
+  carter:'21', je:'JE 61467',
+  imgs:[
+    {f:'Painted wooden chest from the tomb of Tutankhamun, 1333-1323 BCE; Egyptian Museum, Cairo (1).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'The Pharaoh Tutankhamun destroying his enemies.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Painted wooden chest from the tomb of Tutankhamun, 1333-1323 BCE; Egyptian Museum, Cairo (3).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Tutankhamun tomb photographs 3 081.jpg', by:'Harry Burton, 1922–23', lic:'pdm'}
+  ]
+},
+{
+  id:'chars', ch:'anti',
+  name:{fr:'Les chars',nl:'De strijdwagens'},
+  sub:{fr:'Bois cintré, or, cuir, écorce de bouleau',nl:'Gebogen hout, goud, leer, berkenbast'},
+  desc:{
+    fr:"Six chars accompagnaient le roi : deux de parade richement décorés, un troisième plus léger, trois véhicules de service. Ils avaient été démontés pour franchir le couloir d'accès, essieux sciés, caisses empilées contre le mur. Leur construction est un sommet technique — bois cintré à la vapeur, roues à six rayons, plancher souple en lanières de cuir faisant office de suspension.",
+    nl:"Zes wagens vergezelden de koning: twee rijk versierde praalwagens, een derde lichtere, en drie gebruikswagens. Ze waren gedemonteerd om door de toegangsgang te passen — assen doorgezaagd, bakken tegen de muur opgestapeld. Hun constructie is een technisch hoogtepunt: met stoom gebogen hout, wielen met zes spaken en een verende bodem van gevlochten leren riemen."
+  },
+  mats:['bois','or'],
+  carter:'120 · 121 · 122', je:'JE 61989',
+  imgs:[
+    {f:'Chariot of Tutankhamun.jpg', by:'Wikimedia Commons', lic:'by3'},
+    {f:'Tutankhamun KV62 Chariot (1999).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Ancient Chariot from Tutankhamon Tomb, Displayed in Cairo Museum 1.jpg', by:'Wikimedia Commons', lic:'by3'},
+    {f:'Tutankhamun tomb photographs 2 012.jpg', by:'Harry Burton, 1922–23', lic:'pdm'}
+  ]
+},
+{
+  id:'lits', ch:'anti',
+  name:{fr:'Les lits rituels',nl:'De rituele bedden'},
+  sub:{fr:'Bois doré',nl:'Verguld hout'},
+  desc:{
+    fr:"Trois lits d'apparat aux flancs zoomorphes occupaient le long mur de l'antichambre, empilés d'objets. Chacun porte une divinité protectrice : la vache céleste Méhet-Ouret, la lionne Mehit, et l'hybride Ammout à tête d'hippopotame. Trop hauts pour un usage domestique, ils servaient au rituel funéraire ; c'est sous eux que le trône fut retrouvé.",
+    nl:"Drie pronkbedden met dierlijke flanken stonden tegen de lange wand van de voorkamer, volgestapeld met voorwerpen. Elk draagt een beschermende godheid: de hemelkoe Mehet-Weret, de leeuwin Mehit en het nijlpaardhybride Ammoet. Te hoog voor huiselijk gebruik, dienden ze voor het dodenritueel; onder een ervan werd de troon gevonden."
+  },
+  mats:['bois','or'],
+  carter:'35 · 73 · 137', je:'JE 62013',
+  imgs:[
+    {f:'King Tutankhamun\u2019s tomb goods bed DSC 0929 (44795479875).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Beeld van Hemelse Koe Mehet-Weret Zijaanzicht, GDE002100.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'King Tutankhamun\u2019s tomb goods bed foot DSC 0928 (44984811614).jpg', by:'Wikimedia Commons', lic:'by2'}
+  ]
+},
+{
+  id:'sceptres', ch:'anti',
+  name:{fr:'Le sceptre et le fléau',nl:'Kromstaf en vlegel'},
+  sub:{fr:'Bronze plaqué d\u2019or, verre, cornaline',nl:'Brons met goud, glas, karneool'},
+  desc:{
+    fr:"Le heqa et le nekhekh, insignes de la royauté, croisés sur la poitrine du roi dans toutes ses représentations. Le manche du fléau est un empilement de perles d'or, de verre bleu et de cornaline enfilées sur une âme de bronze. Deux jeux furent retrouvés, l'un aux dimensions d'un enfant : Toutânkhamon accéda au trône vers neuf ans.",
+    nl:"De heka en de nechech, tekenen van het koningschap, gekruist op de borst van de koning in al zijn afbeeldingen. De steel van de vlegel is een aaneenschakeling van kralen van goud, blauw glas en karneool op een bronzen kern. Er werden twee stellen gevonden, waarvan één op kindermaat: Toetanchamon besteeg de troon rond zijn negende."
+  },
+  mats:['or','gemme'],
+  carter:'269h', je:'JE 61759',
+  imgs:[
+    {f:'King Tutankhamun\u2019s tomb goods flail and crook DSC 0971 (45709470971).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'Grand fl\u00E9au de Tout\u00E2nkhamon manche en bronze recouvert d\u2019or et de verre, battoir en bois dor\u00E9 et en cornaline, 1336-1326 av. J.-C. (47404838372).jpg', by:'Wikimedia Commons', lic:'by2'}
+  ]
+},
+{
+  id:'trompettes', ch:'anti',
+  name:{fr:'Les instruments de musique',nl:'De muziekinstrumenten'},
+  sub:{fr:'Sistre de bronze, trompettes d\u2019argent et de bronze',nl:'Bronzen sistrum, trompetten van zilver en brons'},
+  desc:{
+    fr:"Deux sistres de bronze, crécelles sacrées d'Hathor dont le cliquetis écartait le chaos, et surtout deux trompettes : l'une d'argent trouvée dans la chambre funéraire, l'autre de bronze rangée dans un coffre de l'antichambre parmi les armes. Ce sont les plus anciennes trompettes jouables au monde. La BBC les fit sonner en 1939 devant des millions d'auditeurs ; l'opération en fêla une.",
+    nl:"Twee bronzen sistrums, heilige ratels van Hathor waarvan het gerinkel de chaos verdreef, en vooral twee trompetten: één van zilver, gevonden in de grafkamer, en één van brons, opgeborgen in een kist in de voorkamer tussen de wapens. Het zijn de oudste bespeelbare trompetten ter wereld. De BBC liet ze in 1939 klinken voor miljoenen luisteraars; daarbij raakte er één beschadigd."
+  },
+  mats:['argent'],
+  carter:'175 · 50gg', je:'JE 62008',
+  imgs:[
+    {f:'Egyptian Sistrum Tutankhamun 2019.jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+
+/* ============ ANNEXE ============ */
+{
+  id:'chaise', ch:'annexe',
+  name:{fr:'La chaise d\u2019ébène et d\u2019ivoire',nl:'De stoel van ebbenhout en ivoor'},
+  sub:{fr:'Ébène, ivoire, or, cuir',nl:'Ebbenhout, ivoor, goud, leer'},
+  desc:{
+    fr:"Une chaise d'enfant à pieds de lion, marquetée d'ivoire sur fond d'ébène, faite pour un roi qui n'avait pas dix ans quand on la lui livra. Le bois d'ébène venait de Nubie, l'ivoire d'éléphant de Syrie ou du Soudan : le mobilier royal se lit comme une carte des routes commerciales de l'Égypte. Les pieds sont chaussés de virolles de bronze doré pour ne pas s'user.",
+    nl:"Een kinderstoel met leeuwenpoten, ingelegd met ivoor op een ondergrond van ebbenhout, gemaakt voor een koning die nog geen tien was toen hij hem kreeg. Het ebbenhout kwam uit Nubië, het olifantsivoor uit Syrië of Soedan: het koninklijke meubilair leest als een kaart van de Egyptische handelsroutes. De poten zijn beslagen met vergulde bronzen ringen om slijtage te voorkomen."
+  },
+  mats:['bois','or'],
+  carter:'351', je:'JE 62033',
+  imgs:[
+    {f:'King Tutankhamun\u2019s tomb goods chair DSC 0915 (43891821850).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'Engraved Wood Chest of Tutankhamun 2019.jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'bastet', ch:'annexe',
+  name:{fr:'Le pot à onguent à la lionne',nl:'De zalfpot met leeuwin'},
+  sub:{fr:'Albâtre calcite, or, ivoire',nl:'Calciet-albast, goud, ivoor'},
+  desc:{
+    fr:"Un vase à parfum surmonté d'une lionne couronnée, langue d'ivoire rouge sortie, une patte posée sur le hiéroglyphe de la protection. On ignore s'il figure Bastet ou Sekhmet. Les onguents contenus dans ces vases — mélanges de graisse animale et de résines odorantes — étaient encore identifiables en 1922 : c'est pour eux, et non pour l'or, que les pilleurs de l'Antiquité étaient revenus.",
+    nl:"Een parfumvaas bekroond door een gekroonde leeuwin, met uitgestoken tong van rood ivoor en één poot op het hiëroglief voor bescherming. Of het Bastet of Sechmet voorstelt, is onzeker. De zalven in deze vazen — mengsels van dierlijk vet en geurige harsen — waren in 1922 nog herkenbaar: daarvoor, en niet voor het goud, waren de rovers in de oudheid teruggekomen."
+  },
+  mats:['albatre','or'],
+  carter:'211', je:'JE 62114',
+  imgs:[
+    {f:'Lioness Bast cosmetic jar 83d40m tut burial artifact.jpg', by:'Wikimedia Commons', lic:'by3'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Zalfpot met bovenaan een leeuwin die de godin Bastet vertegenwoordigt, GDE002171.jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'boomerangs', ch:'annexe',
+  name:{fr:'Les bâtons de jet',nl:'De werphouten'},
+  sub:{fr:'Bois, ivoire, or',nl:'Hout, ivoor, goud'},
+  desc:{
+    fr:"Des dizaines de bâtons courbes étaient rangés dans l'annexe. Contrairement au boomerang australien, ils ne reviennent pas : lancés en rase-mottes dans les marais du Delta, ils assommaient les oiseaux d'eau. La chasse au gibier d'eau était le loisir aristocratique par excellence, et son image ornait les tombes depuis l'Ancien Empire. Certains manches sont plaqués d'or et n'ont jamais servi.",
+    nl:"Tientallen gebogen werphouten lagen opgeborgen in de bijkamer. Anders dan de Australische boemerang keren ze niet terug: laag over de moerassen van de Delta geworpen, sloegen ze watervogels neer. De jacht op watervogels was bij uitstek een aristocratisch tijdverdrijf, al sinds het Oude Rijk afgebeeld in graven. Sommige stelen zijn met goud belegd en nooit gebruikt."
+  },
+  mats:['bois','or'],
+  carter:'375', je:'JE 61645',
+  imgs:[
+    {f:'4 boomerangs du tombeau de Tout\u00E2nkhamon.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Egyptian Hunting Boomerangs Tutankhamun 2019.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Ancient Egyptian Throwing Sticks from Tutankhamon Tomb in Cairo Egyptian Museum.jpg', by:'Wikimedia Commons', lic:'by3'}
+  ]
+},
+{
+  id:'miroir', ch:'annexe',
+  name:{fr:'Le miroir en forme d\u2019ânkh',nl:'De spiegel in ankh-vorm'},
+  sub:{fr:'Bois doré, argent',nl:'Verguld hout, zilver'},
+  desc:{
+    fr:"L'étui a la forme du signe ânkh, la vie. Le mot égyptien pour miroir se prononçait ânkh également : l'objet est un jeu de mots rendu en trois dimensions. Le disque réfléchissant, en argent poli, avait disparu — emporté par les pilleurs, qui laissèrent l'étui doré. Le métal blanc valait alors plus cher que l'or en Égypte, faute de gisements.",
+    nl:"Het foedraal heeft de vorm van het anch-teken, het leven. Het Egyptische woord voor spiegel klonk eveneens als anch: het voorwerp is een woordspeling in drie dimensies. De weerspiegelende schijf van gepolijst zilver was verdwenen — meegenomen door de rovers, die het vergulde foedraal lieten liggen. Zilver was in Egypte destijds kostbaarder dan goud, bij gebrek aan vindplaatsen."
+  },
+  mats:['bois','or','argent'],
+  carter:'269b', je:'JE 62349',
+  imgs:[
+    {f:'Tutankhamun Ankh shaped mirror 2018.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Two Ankh shaped Mirrors Tutankhamun.jpg', by:'Wikimedia Commons', lic:'by3'}
+  ]
+},
+{
+  id:'provisions', ch:'annexe',
+  name:{fr:'Les provisions de voyage',nl:'De reisproviand'},
+  sub:{fr:'Bois, jarres de terre cuite, lin',nl:'Hout, aardewerken kruiken, linnen'},
+  desc:{
+    fr:"Quarante-huit coffrets ovales contenant des viandes momifiées — oie, canard, bœuf — traitées comme des corps humains, salées au natron et bandelettées. Trente-six jarres à vin portaient une étiquette précisant le millésime, le vignoble et le nom du vigneron : la plus tardive indique l'an 9, dernière année du règne. C'est par elles qu'on date la mort du roi.",
+    nl:"Achtenveertig ovale kistjes met gemummificeerd vlees — gans, eend, rund — behandeld als menselijke lichamen, gezouten met natron en in windsels gewikkeld. Zesendertig wijnkruiken droegen een etiket met jaargang, wijngaard en de naam van de wijnbouwer: de laatste vermeldt jaar 9, het laatste regeringsjaar. Daarmee wordt de dood van de koning gedateerd."
+  },
+  mats:['bois'],
+  carter:'Divers', je:'—',
+  imgs:[
+    {f:'King Tutankhamun\u2019s tomb goods wooden boxes for preserved meat. DSC 0921 (31837563198).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'King Tutankhamun\u2019s tomb goods preserved meat boxes label DSC 0923 (31837562708).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'Amphores de la tombe de Toutankhamon.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'King Tutankhamun\u2019s tomb goods blue Faience containers DSC 0891 (43891907020).jpg', by:'Wikimedia Commons', lic:'by2'}
+  ]
+},
+{
+  id:'gants', ch:'annexe',
+  name:{fr:'Les gants et les sandales',nl:'De handschoenen en sandalen'},
+  sub:{fr:'Lin tissé, cuir, or',nl:'Geweven linnen, leer, goud'},
+  desc:{
+    fr:"Vingt-sept paires de gants — les plus anciens connus — et une centaine de paires de sandales, dont certaines à semelles décorées de captifs ligotés, pour que le roi foule ses ennemis à chaque pas. Les textiles sont la part la plus fragile et la plus négligée du trésor : beaucoup se sont désagrégés au contact de l'air en 1922, avant qu'on sache les traiter.",
+    nl:"Zevenentwintig paar handschoenen — de oudst bekende — en een honderdtal paar sandalen, waarvan sommige met zolen versierd met geboeide gevangenen, zodat de koning zijn vijanden bij elke stap vertrapte. Textiel is het kwetsbaarste en meest verwaarloosde deel van de schat: veel stukken vielen in 1922 bij contact met de lucht uiteen, voordat men wist hoe ze te behandelen."
+  },
+  mats:['or'],
+  carter:'367 · 021', je:'JE 62680',
+  imgs:[
+    {f:'King Tutankhamun\u2019s tomb goods gloves DSC 0880 (1) (44795620015).jpg', by:'Wikimedia Commons', lic:'by2'}
+  ]
+},
+
+/* ============ CHAMBRE FUNÉRAIRE ============ */
+{
+  id:'masque', ch:'funeraire',
+  name:{fr:'Le masque funéraire',nl:'Het dodenmasker'},
+  sub:{fr:'Or, lapis-lazuli, cornaline, obsidienne, turquoise, pâte de verre',
+       nl:'Goud, lapis lazuli, karneool, obsidiaan, turkoois, glaspasta'},
+  desc:{
+    fr:"Dégagé le 28 octobre 1925, trois ans après la découverte de la tombe. Il mesure 54 centimètres et pèse un peu plus de dix kilos d'or, deux nuances travaillées séparément pour le visage et la coiffe. Les yeux sont d'obsidienne et de quartz, les sourcils et les fards de lapis. Au dos court la formule du Livre des Morts qui protège chaque membre du défunt en l'identifiant à un dieu. La barbe postiche, détachée lors du dégagement, fut recollée maladroitement à l'époxy en 2014 puis restaurée.",
+    nl:"Op 28 oktober 1925 vrijgelegd, drie jaar na de ontdekking van het graf. Het is 54 centimeter hoog en weegt ruim tien kilo goud, in twee tinten die apart bewerkt zijn voor gezicht en hoofddoek. De ogen zijn van obsidiaan en kwarts, de wenkbrauwen en oogomlijning van lapis. Op de achterkant loopt de spreuk uit het Dodenboek die elk lichaamsdeel beschermt door het met een god te vereenzelvigen. De aangezette baard, bij het vrijleggen losgeraakt, werd in 2014 onhandig met epoxy vastgelijmd en daarna gerestaureerd."
+  },
+  mats:['or','gemme'],
+  carter:'256a', je:'JE 60672',
+  imgs:[
+    {f:'Tutmask.jpg', by:'Wikimedia Commons', lic:'by3'},
+    {f:'Egypt. Cairo. King Tutankhamun\u2019s mask LOC matpc.23053.jpg', by:'Matson Photo Service — Library of Congress', lic:'pd'},
+    {f:'King Tut Burial Mask (23785641449).jpg', by:'Mark Fischer', lic:'by2'},
+    {f:'Golden mask of Tutankhamun.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Funerair masker van Toetanchamon Vooraanzicht, GDE002101.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Tutanchamun Maske.jpg', by:'Michael Reeve', lic:'by3'},
+    {f:'Beard and necklace of Tutankhamun\u2019s death mask.jpg', by:'Harry Burton', lic:'pd'}
+  ]
+},
+{
+  id:'cercueils', ch:'funeraire',
+  name:{fr:'Les trois cercueils',nl:'De drie kisten'},
+  sub:{fr:'Or massif, bois doré, incrustations',nl:'Massief goud, verguld hout, inlegwerk'},
+  desc:{
+    fr:"Trois cercueils anthropoïdes emboîtés comme des poupées russes. Les deux premiers sont en bois doré incrusté de verre et de pierres ; le troisième, celui qui touche le corps, est en or massif — cent dix kilos, la plus grande masse d'or travaillé qui nous soit parvenue de l'Antiquité. Les onguents versés sur lui lors des funérailles avaient durci en une croûte noire qui colla le roi à son cercueil ; il fallut chauffer l'ensemble pour l'extraire.",
+    nl:"Drie antropoïde kisten, in elkaar geschoven als matroesjka's. De eerste twee zijn van verguld hout met inlegwerk van glas en steen; de derde, die het lichaam raakt, is van massief goud — honderdtien kilo, de grootste ons uit de oudheid overgeleverde massa bewerkt goud. De bij de begrafenis uitgegoten zalven waren tot een zwarte korst uitgehard die de koning aan zijn kist vastkleefde; het geheel moest verwarmd worden om hem eruit te krijgen."
+  },
+  mats:['or','bois','gemme'],
+  carter:'253 · 254 · 255', je:'JE 60671',
+  imgs:[
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Grafkamer Antropo\u00EFde kist van Toetanchamon Detail, GDE002089.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Sarc\u00F3fago de Tutankam\u00F3n - A740789.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Grafkamer Antropo\u00EFde kist van Toetanchamon Detail, GDE002089 (cropped).jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'chapelles', ch:'funeraire',
+  name:{fr:'Les chapelles dorées',nl:'De vergulde schrijnen'},
+  sub:{fr:'Bois doré sur stuc, faïence bleue',nl:'Verguld hout op gips, blauwe faience'},
+  desc:{
+    fr:"Quatre chapelles emboîtées, la plus grande mesurant cinq mètres sur trois — assemblées à l'intérieur même de la chambre, dont elles laissaient à peine soixante centimètres de dégagement contre les murs. Les monteurs antiques les avaient assemblées à l'envers, orientation inversée, signe de la précipitation des funérailles. Leurs parois portent des extraits du Livre des Morts et du Livre de la Vache céleste.",
+    nl:"Vier in elkaar geschoven schrijnen, de grootste vijf bij drie meter — ter plekke in de kamer gemonteerd, waarbij nauwelijks zestig centimeter ruimte langs de wanden overbleef. De antieke monteurs hadden ze verkeerd om geplaatst, met omgekeerde oriëntatie, een teken van de haast waarmee de begrafenis verliep. De wanden dragen passages uit het Dodenboek en het Boek van de Hemelse Koe."
+  },
+  mats:['bois','or','faience'],
+  carter:'207 · 237 · 238 · 239', je:'JE 60664',
+  imgs:[
+    {f:'The Moment Carter Opens the Shrine.jpg', by:'Harry Burton', lic:'pd'},
+    {f:'Tutankhamun\u2019s Third inner shrine 2019.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Grafkamer Open deuren van de vergulde schrijnen met daarin de sarcofaag van Toetanchamon, GDE002084.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Sarcophagus Container of Tutankhamun, Egyptian Museum, al-Q\u0101hirah, CG, EGY (46992821595).jpg', by:'Wikimedia Commons', lic:'by2'}
+  ]
+},
+{
+  id:'sarcophage', ch:'funeraire',
+  name:{fr:'Le sarcophage de quartzite',nl:'De quartsieten sarcofaag'},
+  sub:{fr:'Quartzite jaune, couvercle de granit rose',nl:'Geel quartsiet, deksel van roze graniet'},
+  desc:{
+    fr:"Une cuve monolithe de quartzite jaune, deux mètres soixante-quinze de long. Aux quatre angles, Isis, Nephthys, Neith et Selkis déploient leurs bras ailés pour envelopper le corps. Le couvercle ne s'accorde pas : il est de granit rose, teinté pour imiter le quartzite, et il était fendu en deux — brisé pendant la mise en place, réparé au plâtre dans l'urgence. Le roi y repose toujours aujourd'hui.",
+    nl:"Een monolithische kuip van geel quartsiet, twee meter vijfenzeventig lang. Op de vier hoeken spreiden Isis, Nephthys, Neith en Selkis hun gevleugelde armen om het lichaam te omvatten. Het deksel past niet: het is van roze graniet, bijgekleurd om quartsiet na te bootsen, en het was in tweeën gebroken — gescheurd bij het plaatsen en in allerijl met gips hersteld. De koning rust er vandaag nog altijd."
+  },
+  mats:['pierre'],
+  carter:'240', je:'JE 60499',
+  imgs:[
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Grafkamer Open deuren van de vergulde schrijnen met daarin de sarcofaag van Toetanchamon, GDE002084 (cropped).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Howard Carter in the King Tutankhamen\u2019s tomb.jpg', by:'Harry Burton, 1922', lic:'pd'},
+    {f:'The Moment Carter Opens the Shrine.jpg', by:'Harry Burton', lic:'pd'}
+  ]
+},
+{
+  id:'poignard', ch:'funeraire',
+  name:{fr:'Le poignard de fer météoritique',nl:'De dolk van meteoorijzer'},
+  sub:{fr:'Fer météoritique, or, cristal de roche',nl:'Meteoorijzer, goud, bergkristal'},
+  desc:{
+    fr:"Glissé dans les bandelettes de la momie, contre la cuisse droite. Sa lame n'a pas rouillé en trois mille trois cents ans : l'analyse par fluorescence X a montré en 2016 une teneur en nickel et en cobalt caractéristique du fer météoritique. À une époque où l'Égypte ne maîtrisait pas la fonte du fer, ce métal tombé du ciel valait plus que l'or, et les textes le nomment littéralement le fer du ciel.",
+    nl:"In de windsels van de mummie geschoven, tegen de rechterdij. Het lemmet is in drieduizend driehonderd jaar niet geroest: röntgenfluorescentie toonde in 2016 een gehalte aan nikkel en kobalt dat kenmerkend is voor meteoorijzer. In een tijd waarin Egypte het smelten van ijzer niet beheerste, was dit uit de hemel gevallen metaal kostbaarder dan goud; de teksten noemen het letterlijk het ijzer van de hemel."
+  },
+  mats:['or','gemme'],
+  carter:'256k', je:'JE 61585',
+  imgs:[
+    {f:'Kairo Museum Eisendolch Tutanchamun 01.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Kairo Museum Eisendolch Tutanchamun 01 (cropped).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Ancient Gold Sword from Tutankhamon Tomb, Displayed in Cairo Museum.jpg', by:'Wikimedia Commons', lic:'by3'}
+  ]
+},
+{
+  id:'bouclier', ch:'funeraire',
+  name:{fr:'Les boucliers cérémoniels',nl:'De ceremoniële schilden'},
+  sub:{fr:'Bois doré ajouré, cuir',nl:'Opengewerkt verguld hout, leer'},
+  desc:{
+    fr:"Huit boucliers accompagnaient le roi, dont quatre purement cérémoniels : la planche de bois est ajourée en une dentelle dorée qui n'arrêterait aucune flèche. Sur l'un, Toutânkhamon en sphinx piétine ses ennemis ; sur un autre, il tient deux lions par la queue. Les quatre autres, plus sobres, sont de vrais boucliers de combat tendus de peau d'antilope.",
+    nl:"Acht schilden vergezelden de koning, waarvan er vier zuiver ceremonieel waren: de houten plank is opengewerkt tot vergulde kant die geen enkele pijl zou tegenhouden. Op het ene vertrapt Toetanchamon als sfinx zijn vijanden; op een ander houdt hij twee leeuwen bij de staart. De vier andere, soberder, zijn echte gevechtsschilden bespannen met antilopenhuid."
+  },
+  mats:['bois','or'],
+  carter:'379a', je:'JE 61576',
+  imgs:[
+    {f:'Bouclier Tout\u00E2nkamon.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'King Tutankhamun\u2019s tomb goods The King as Sphinx, ceremonial shield, & Ted DSC 0938 (44744173654).jpg', by:'Wikimedia Commons', lic:'by2'}
+  ]
+},
+
+/* ============ TRÉSOR ============ */
+{
+  id:'anubis', ch:'tresor',
+  name:{fr:'Anubis sur son coffre',nl:'Anubis op zijn schrijn'},
+  sub:{fr:'Bois, résine noire, or, argent, obsidienne',nl:'Hout, zwarte hars, goud, zilver, obsidiaan'},
+  desc:{
+    fr:"Le chacal couché sur un coffre à traîneau, museau tourné vers l'entrée du Trésor. Deux mètres soixante-treize de long avec ses brancards de portage. Le corps est de bois enduit de résine noire — couleur du limon fertile et de la résurrection, non du deuil ; les oreilles, le collier et les griffes sont dorés, les yeux d'obsidienne. Une écharpe de lin, nouée autour du cou et datée par une inscription de l'an 7 d'Akhenaton, était encore en place.",
+    nl:"De jakhals ligt op een kist met slede, de snuit naar de ingang van de Schatkamer. Tweehonderddrieënzeventig centimeter lang inclusief draagbomen. Het lichaam is van hout bestreken met zwarte hars — de kleur van het vruchtbare slib en van de wederopstanding, niet van rouw; oren, halsband en klauwen zijn verguld, de ogen van obsidiaan. Een linnen sjaal om de hals, door een inscriptie gedateerd op jaar 7 van Achnaton, lag er nog omheen."
+  },
+  mats:['bois','or','argent'],
+  carter:'261', je:'JE 61444',
+  imgs:[
+    {f:'Anubis-shrine (cropped).jpg', by:'Harry Burton, 1922–23', lic:'pd'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Schatkamer Anubis op schrijn, GDE002079.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'\u00C9gypte, Le Caire, Mus\u00E9e des Antiquit\u00E9s \u00C9gyptiennes, Anubis le dieu-chacal trouv\u00E9 dans la tombe de Touth\u00E2nkhamon (49593414686).jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'chapelle-canope', ch:'tresor',
+  name:{fr:'La chapelle canope',nl:'De canopenschrijn'},
+  sub:{fr:'Bois doré, quatre statues de déesses',nl:'Verguld hout, vier godinnenbeelden'},
+  desc:{
+    fr:"Un baldaquin doré porté sur un traîneau, autour duquel Isis, Nephthys, Neith et Selkis se tiennent debout, bras écartés, la tête légèrement tournée sur le côté — une liberté de pose exceptionnelle, héritée de l'art d'Amarna. Elles protègent les quatre fils d'Horus, gardiens des viscères. Carter jugea ce groupe le plus beau de toute la tombe.",
+    nl:"Een verguld baldakijn op een slede, waaromheen Isis, Nephthys, Neith en Selkis rechtop staan met gespreide armen en het hoofd licht opzij gedraaid — een uitzonderlijke vrijheid van houding, geërfd van de Amarna-kunst. Zij beschermen de vier zonen van Horus, bewakers van de ingewanden. Carter vond deze groep de mooiste van het hele graf."
+  },
+  mats:['bois','or'],
+  carter:'266', je:'JE 60686',
+  imgs:[
+    {f:'Canopic shrine of Tutankhamun, 1333-1323 BCE; Egyptian Museum, Cairo (1).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Canopic shrine of Tutankhamun, 1333-1323 BCE; Egyptian Museum, Cairo (2).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Canopic shrine of Tutankhamun, 1333-1323 BCE; Egyptian Museum, Cairo (3).jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'coffre-canope', ch:'tresor',
+  name:{fr:'Le coffre canope en albâtre',nl:'De albasten canopenkist'},
+  sub:{fr:'Albâtre calcite, quatre bouchons sculptés',nl:'Calciet-albast, vier gebeeldhouwde stoppen'},
+  desc:{
+    fr:"À l'intérieur du baldaquin, un bloc d'albâtre creusé de quatre cavités, chacune fermée par un bouchon en forme de tête royale coiffée du némès. On a longtemps cru y reconnaître Toutânkhamon ; les traits appartiendraient plutôt à un prédécesseur, peut-être Smenkhkarê, dont le mobilier funéraire fut réemployé à la hâte pour un roi mort trop jeune.",
+    nl:"Binnen het baldakijn staat een albasten blok met vier holtes, elk gesloten door een stop in de vorm van een koningshoofd met nemes. Lang meende men Toetanchamon te herkennen; de gelaatstrekken zouden eerder van een voorganger zijn, mogelijk Smenchkare, wiens grafuitrusting haastig werd hergebruikt voor een te jong gestorven koning."
+  },
+  mats:['albatre'],
+  carter:'266b', je:'JE 60687',
+  imgs:[
+    {f:'\u00C4gyptisches Museum Kairo 2019-11-09 Tutanchamun Grabschatz 08.jpg', by:'Olaf Tausch', lic:'by4'},
+    {f:'\u00C4gyptisches Museum Kairo 2019-11-09 Tutanchamun Grabschatz 10.jpg', by:'Olaf Tausch', lic:'by4'},
+    {f:'\u00C4gyptisches Museum Kairo 2019-11-09 Tutanchamun Grabschatz 11.jpg', by:'Olaf Tausch', lic:'by4'}
+  ]
+},
+{
+  id:'cercueils-canopes', ch:'tresor',
+  name:{fr:'Les cercueils miniatures',nl:'De miniatuurkistjes'},
+  sub:{fr:'Or, cornaline, obsidienne, verre',nl:'Goud, karneool, obsidiaan, glas'},
+  desc:{
+    fr:"Quatre cercueils d'or de trente-neuf centimètres, répliques exactes du deuxième cercueil du roi, logés dans les cavités de l'albâtre pour recevoir le foie, les poumons, l'estomac et les intestins. Ils portent encore, sous l'or gravé, les cartouches martelés d'un propriétaire antérieur : la preuve la plus nette du réemploi d'un mobilier funéraire qui n'avait pas été prévu pour Toutânkhamon.",
+    nl:"Vier gouden kistjes van negenendertig centimeter, exacte replica's van de tweede kist van de koning, geplaatst in de albasten holtes voor lever, longen, maag en darmen. Onder het gegraveerde goud dragen ze nog de weggehamerde cartouches van een eerdere eigenaar: het duidelijkste bewijs van hergebruik van een grafuitrusting die niet voor Toetanchamon bedoeld was."
+  },
+  mats:['or','gemme'],
+  carter:'266g', je:'JE 60688',
+  imgs:[
+    {f:'Canopic Coffinette (Tutankhamun).jpg', by:'Wikimedia Commons', lic:'by3'},
+    {f:'Old Egyptian small Coffins.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Grafkamer Canopische vaas met de ingewanden van Toetanchamon, GDE002088.jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'pectoral', ch:'tresor',
+  name:{fr:'Le pectoral de Nout',nl:'Het pectoraal van Noet'},
+  sub:{fr:'Or, cornaline, lapis, faïence',nl:'Goud, karneool, lapis, faience'},
+  desc:{
+    fr:"La déesse du ciel Nout, ailes déployées, tient les signes de l'éternité dans ses serres. Le pectoral sortait d'un coffret du Trésor où les bijoux avaient été jetés pêle-mêle par les pilleurs. Le travail est du cloisonné : des alvéoles d'or remplies de pâte de verre et de pierres taillées, technique qui exige que chaque cellule soit sertie individuellement.",
+    nl:"De hemelgodin Noet houdt met gespreide vleugels de tekens van de eeuwigheid in haar klauwen. Het pectoraal kwam uit een kistje in de Schatkamer waar de rovers de sieraden door elkaar hadden gegooid. Het is cloisonnéwerk: gouden cellen gevuld met glaspasta en geslepen steen, een techniek waarbij elke cel afzonderlijk moet worden gezet."
+  },
+  mats:['or','gemme','faience'],
+  carter:'261p1', je:'JE 61944',
+  imgs:[
+    {f:'Golden Nut Pectoral Carter no. 261p1.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Tutankhamun\u2019s Necklaces, Egyptian Museum, al-Q\u0101hirah, CG, EGY (46992823365).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'Necklace of scarabs at sunrise.jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'amulettes', ch:'tresor',
+  name:{fr:'Les amulettes',nl:'De amuletten'},
+  sub:{fr:'Or, faïence, cornaline, lapis',nl:'Goud, faience, karneool, lapis'},
+  desc:{
+    fr:"Cent quarante-trois amulettes furent disposées entre les couches de bandelettes de la momie, à des places prescrites par les rituels : le scarabée sur le cœur, le pilier djed le long de la colonne, le nœud d'Isis à la gorge, le vautour et le cobra sur le front. Chacune est une phrase de protection matérialisée, et l'ordre du bandelettage était lui-même un texte.",
+    nl:"Honderddrieënveertig amuletten werden tussen de lagen windsels van de mummie gelegd, op door rituelen voorgeschreven plaatsen: de scarabee op het hart, de djed-pijler langs de wervelkolom, de knoop van Isis aan de keel, de gier en de cobra op het voorhoofd. Elke amulet is een gematerialiseerde beschermingsformule, en de volgorde van het windselen was zelf een tekst."
+  },
+  mats:['or','faience','gemme'],
+  carter:'256 · 269', je:'JE 61897',
+  imgs:[
+    {f:'Vulture and Double Snake Amulet of Tutankhamun.jpg', by:'Wikimedia Commons', lic:'by3'},
+    {f:'Eye of Ra Bracelet Tutankhamun 2019.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Openwork Plaque (Tutankhamun).jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Papyrus Wadj amulets Tutankhamun 2019.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Vallei der Koningen. Tombe van Toetanchamon Amulet in de vorm van de Ba-vogel, GDE002176.jpg', by:'Wikimedia Commons', lic:'by4'},
+    {f:'Tutankhamun Amulet 2019a.jpg', by:'Wikimedia Commons', lic:'by4'}
+  ]
+},
+{
+  id:'statuettes', ch:'tresor',
+  name:{fr:'Les statuettes divines',nl:'De godenbeeldjes'},
+  sub:{fr:'Bois doré, résine, or',nl:'Verguld hout, hars, goud'},
+  desc:{
+    fr:"Vingt-huit coffrets noirs du Trésor contenaient chacun une statuette enveloppée de lin, dieux et images du roi : Toutânkhamon debout sur une panthère noire, harponnant depuis une barque de papyrus, porté par Menkeret. Les linges de certaines portaient une date d'atelier — le trousseau funéraire fut confectionné en quelques semaines à peine.",
+    nl:"Achtentwintig zwarte kistjes uit de Schatkamer bevatten elk een in linnen gewikkeld beeldje, goden en beelden van de koning: Toetanchamon staand op een zwarte panter, harpoenerend vanuit een papyrusboot, gedragen door Menkeret. Op sommige doeken stond een atelierdatum — de grafuitzet werd in amper enkele weken vervaardigd."
+  },
+  mats:['bois','or'],
+  carter:'275 · 289', je:'JE 60709',
+  imgs:[
+    {f:'King Tutankhamun\u2019s tomb goods Horus and Anubis statuettes DSC 0968 (45658782922).jpg', by:'Wikimedia Commons', lic:'by2'},
+    {f:'Tutankhamun Falcon1 (retouched).jpg', by:'Wikimedia Commons', lic:'by3'}
+  ]
+}
+];
+
+/* ---------- chronologie ---------- */
+const TL = [
+  {d:{fr:'4 novembre 1922',nl:'4 november 1922'},key:1,
+   t:{fr:'La première marche',nl:'De eerste trede'},
+   p:{fr:"Sixième saison de fouilles, la dernière que Carnarvon accepte de financer. Un porteur d'eau dégage le sable pour poser ses jarres et bute sur une marche taillée dans la roche, sous les gravats de la tombe de Ramsès VI. L'enfant s'appelait Hussein Abdel-Rassoul.",
+       nl:"Het zesde opgravingsseizoen, het laatste dat Carnarvon wilde bekostigen. Een waterdrager schoof het zand opzij om zijn kruiken neer te zetten en stuitte op een in de rots gehouwen trede, onder het puin van het graf van Ramses VI. De jongen heette Hoessein Abdel-Rassoel."},
+   img:'Hussein Abdel-Rassoul par Harry Burton vers 1925, vall\u00E9e des rois.jpg'},
+  {d:{fr:'5 novembre 1922',nl:'5 november 1922'},key:0,
+   t:{fr:'La porte scellée',nl:'De verzegelde deur'},
+   p:{fr:"Seize marches dégagées mènent à une porte murée, couverte des sceaux de la nécropole : le chacal couché au-dessus de neuf captifs. Certains sceaux portent le nom de Toutânkhamon, d'autres montrent que la porte a été rouverte puis remurée dans l'Antiquité. Carter fait tout recouvrir et télégraphie à Carnarvon, resté en Angleterre.",
+       nl:"Zestien vrijgelegde treden leiden naar een dichtgemetselde deur, bedekt met de zegels van de necropolis: de liggende jakhals boven negen gevangenen. Sommige zegels dragen de naam van Toetanchamon, andere tonen dat de deur in de oudheid heropend en opnieuw dichtgemetseld werd. Carter laat alles weer afdekken en telegrafeert naar Carnarvon in Engeland."},
+   img:'Burton Tutankhamun tomb photographs 1 009.jpg'},
+  {d:{fr:'26 novembre 1922',nl:'26 november 1922'},key:1,
+   t:{fr:'Des merveilles',nl:'Wonderlijke dingen'},
+   p:{fr:"Carnarvon arrivé, Carter perce un trou dans la seconde porte murée et y glisse une bougie. L'air chaud fait vaciller la flamme ; des formes d'or émergent de l'obscurité. À Carnarvon qui lui demande s'il voit quelque chose, il répond par trois mots seulement : des merveilles.",
+       nl:"Carnarvon is gearriveerd; Carter maakt een gat in de tweede dichtgemetselde deur en steekt er een kaars doorheen. De warme lucht doet de vlam flakkeren; gouden vormen doemen op uit het donker. Op de vraag van Carnarvon of hij iets ziet, antwoordt hij met slechts drie woorden: wonderlijke dingen."},
+   img:'Howard Carter und Lord Carnarvon 1922.jpg'},
+  {d:{fr:'Décembre 1922',nl:'December 1922'},key:0,
+   t:{fr:'Le laboratoire de KV15',nl:'Het laboratorium in KV15'},
+   p:{fr:"Carter comprend que la fouille sera une entreprise de conservation autant que d'archéologie. Il recrute le chimiste Alfred Lucas et le photographe Harry Burton, prêté par le Metropolitan Museum, et installe l'atelier dans la tombe voisine de Séthi II. Burton produira près de trois mille négatifs.",
+       nl:"Carter beseft dat de opgraving evenzeer een conserveringsonderneming als archeologie zal zijn. Hij haalt scheikundige Alfred Lucas en fotograaf Harry Burton erbij, uitgeleend door het Metropolitan Museum, en richt het atelier in in het naburige graf van Sethi II. Burton zal bijna drieduizend negatieven maken."},
+   img:'Tomb of Seti II, used as workshop to conserve artifacts from Tutankhamun\u2019s tomb.png'},
+  {d:{fr:'16 février 1923',nl:'16 februari 1923'},key:1,
+   t:{fr:'La chambre funéraire',nl:'De grafkamer'},
+   p:{fr:"Devant une vingtaine d'invités, Carter abat la cloison entre les deux gardiens du Ka. Derrière : un mur d'or massif, la paroi de la première chapelle, à quelques centimètres seulement des murs de la chambre. La tombe est intacte.",
+       nl:"Voor een twintigtal genodigden haalt Carter de wand tussen de twee Ka-wachters neer. Erachter: een muur van massief goud, de wand van de eerste schrijn, op slechts enkele centimeters van de kamermuren. Het graf is ongeschonden."},
+   img:'The Moment Carter Opens the Shrine.jpg'},
+  {d:{fr:'5 avril 1923',nl:'5 april 1923'},key:0,
+   t:{fr:'La mort de Carnarvon',nl:'De dood van Carnarvon'},
+   p:{fr:"Lord Carnarvon meurt au Caire d'une septicémie partie d'une piqûre de moustique infectée en se rasant. La presse britannique, à qui le Times avait acheté l'exclusivité au grand dam de ses concurrents, invente la malédiction du pharaon. Des vingt-deux personnes présentes à l'ouverture de la chambre funéraire, six seulement étaient mortes dix ans plus tard.",
+       nl:"Lord Carnarvon sterft in Caïro aan bloedvergiftiging, ontstaan uit een bij het scheren opengehaalde muggenbeet. De Britse pers — de Times had de exclusiviteit gekocht, tot woede van de concurrentie — verzint de vloek van de farao. Van de tweeëntwintig aanwezigen bij de opening van de grafkamer waren er tien jaar later slechts zes overleden."},
+   img:'Tourists outside Tutankhamun\u2019s tomb, February 1923.jpg'},
+  {d:{fr:'12 février 1924',nl:'12 februari 1924'},key:0,
+   t:{fr:'Le couvercle se lève',nl:'Het deksel gaat omhoog'},
+   p:{fr:"Le couvercle de granit, plus d'une tonne, est soulevé par des palans. Sous des linceuls de lin roussis par le temps apparaît le premier cercueil doré. Quelques jours plus tard, Carter se brouille avec le Service des antiquités égyptien et ferme la tombe ; les travaux resteront suspendus près d'un an.",
+       nl:"Het granieten deksel van ruim een ton wordt met takels opgetild. Onder door de tijd verkleurde linnen lijkwaden verschijnt de eerste vergulde kist. Enkele dagen later krijgt Carter ruzie met de Egyptische Oudheidkundige Dienst en sluit hij het graf; het werk ligt bijna een jaar stil."},
+   img:'Vallei der Koningen. Tombe van Toetanchamon Grafkamer Open deuren van de vergulde schrijnen met daarin de sarcofaag van Toetanchamon, GDE002084.jpg'},
+  {d:{fr:'28 octobre 1925',nl:'28 oktober 1925'},key:1,
+   t:{fr:'Le masque',nl:'Het masker'},
+   p:{fr:"Après le troisième cercueil, celui d'or massif, le masque apparaît sur le visage de la momie, collé par les onguents durcis. Il faudra le chauffer à la lampe à souder et le dégager au ciseau. Le roi est un adolescent d'environ dix-neuf ans, mesurant un mètre soixante-cinq.",
+       nl:"Na de derde kist, die van massief goud, verschijnt het masker op het gezicht van de mummie, vastgekleefd door uitgeharde zalven. Het moet met een soldeerlamp verwarmd en met een beitel losgemaakt worden. De koning is een jongeman van ongeveer negentien jaar, één meter vijfenzestig lang."},
+   img:'Egypt. Cairo. King Tutankhamun\u2019s mask LOC matpc.23053.jpg'},
+  {d:{fr:'1932',nl:'1932'},key:0,
+   t:{fr:'Dix ans de fouille',nl:'Tien jaar opgraving'},
+   p:{fr:"Carter achève l'inventaire : cinq mille trois cent quatre-vingt-dix-huit objets, chacun numéroté, dessiné, photographié. Ce catalogue reste le fondement de toute étude sur la tombe. Carter mourra en 1939 sans avoir publié le rapport scientifique définitif ; ses fiches sont conservées au Griffith Institute d'Oxford.",
+       nl:"Carter voltooit de inventaris: vijfduizend driehonderdachtennegentig voorwerpen, elk genummerd, getekend en gefotografeerd. Die catalogus blijft de basis van elk onderzoek naar het graf. Carter sterft in 1939 zonder het definitieve wetenschappelijke rapport te hebben gepubliceerd; zijn fiches liggen in het Griffith Institute in Oxford."},
+   img:'Alfred Lucas working in Tutankhamun\u2019s tomb, 1923.png'},
+  {d:{fr:'Aujourd\u2019hui',nl:'Vandaag'},key:1,
+   t:{fr:'Du Caire à Gizeh',nl:'Van Caïro naar Gizeh'},
+   p:{fr:"La collection a quitté le musée du Caire pour le Grand Musée égyptien de Gizeh, où elle est présentée dans son intégralité pour la première fois. Seul le roi n'a pas bougé : sa momie repose toujours dans KV62, dans une vitrine climatisée installée au pied du sarcophage vide.",
+       nl:"De collectie is van het museum in Caïro verhuisd naar het Grand Egyptian Museum in Gizeh, waar ze voor het eerst volledig te zien is. Alleen de koning is gebleven: zijn mummie rust nog altijd in KV62, in een geklimatiseerde vitrine aan de voet van de lege sarcofaag."},
+   img:'Luxor. Vallei der Koningen. Tombe van Ramses VI Doorsnede en connectie met de tombe van Toetanchamon, GDE002405.jpg'}
+];
+
+/* ---------- quiz ---------- */
+const QUIZ = [
+ {q:{fr:"Combien d'objets la tombe a-t-elle livrés ?",nl:"Hoeveel voorwerpen leverde het graf op?"},
+  o:{fr:['Environ 800','Environ 5 400','Environ 15 000'],nl:['Ongeveer 800','Ongeveer 5.400','Ongeveer 15.000']},a:1,
+  w:{fr:"5 398 exactement, selon l'inventaire que Carter mit dix ans à établir.",
+     nl:"Precies 5.398, volgens de inventaris waar Carter tien jaar over deed."}},
+ {q:{fr:"De quoi la lame du poignard royal est-elle faite ?",nl:"Waarvan is het lemmet van de koningsdolk gemaakt?"},
+  o:{fr:['Bronze étamé','Fer météoritique','Acier damassé'],nl:['Vertind brons','Meteoorijzer','Damaststaal']},a:1,
+  w:{fr:"Sa teneur en nickel et cobalt, mesurée en 2016, signe une origine extraterrestre.",
+     nl:"Het in 2016 gemeten nikkel- en kobaltgehalte wijst op een buitenaardse herkomst."}},
+ {q:{fr:"Quel animal garde l'entrée du Trésor ?",nl:"Welk dier bewaakt de ingang van de Schatkamer?"},
+  o:{fr:['Un faucon','Un chacal','Un lion'],nl:['Een valk','Een jakhals','Een leeuw']},a:1,
+  w:{fr:"Anubis, couché sur son coffre, museau tourné vers la porte.",
+     nl:"Anubis, liggend op zijn schrijn, met de snuit naar de deur."}},
+ {q:{fr:"Combien de chapelles entouraient le sarcophage ?",nl:"Hoeveel schrijnen omsloten de sarcofaag?"},
+  o:{fr:['Deux','Trois','Quatre'],nl:['Twee','Drie','Vier']},a:2,
+  w:{fr:"Quatre, emboîtées, montées à l'intérieur même de la chambre funéraire.",
+     nl:"Vier, in elkaar geschoven, ter plekke in de grafkamer gemonteerd."}},
+ {q:{fr:"Qui a photographié la fouille ?",nl:"Wie fotografeerde de opgraving?"},
+  o:{fr:['Harry Burton','Alfred Lucas','Arthur Mace'],nl:['Harry Burton','Alfred Lucas','Arthur Mace']},a:0,
+  w:{fr:"Burton, prêté par le Metropolitan Museum, produisit près de 3 000 négatifs.",
+     nl:"Burton, uitgeleend door het Metropolitan Museum, maakte bijna 3.000 negatieven."}},
+ {q:{fr:"Quel métal était le plus rare en Égypte ?",nl:"Welk metaal was het zeldzaamst in Egypte?"},
+  o:{fr:["L'or","L'argent","Le cuivre"],nl:['Goud','Zilver','Koper']},a:1,
+  w:{fr:"Faute de gisements, l'argent devait être importé et valait plus cher que l'or.",
+     nl:"Bij gebrek aan vindplaatsen moest zilver ingevoerd worden en was het kostbaarder dan goud."}},
+ {q:{fr:"Que montre le dossier du trône doré ?",nl:"Wat toont de rugleuning van de gouden troon?"},
+  o:{fr:['Une scène de bataille','La reine oignant le roi','Le jugement des morts'],
+     nl:['Een veldslag','De koningin die de koning zalft','Het dodengericht']},a:1,
+  w:{fr:"Ânkhesenamon parfume son époux sous les rayons d'Aton — une image amarnienne.",
+     nl:"Anchesenamon zalft haar echtgenoot onder de stralen van Aton — een Amarna-beeld."}},
+ {q:{fr:"Pourquoi les chars étaient-ils démontés ?",nl:"Waarom waren de wagens gedemonteerd?"},
+  o:{fr:['Rituel funéraire','Le couloir était trop étroit','Les pilleurs les ont brisés'],
+     nl:['Grafritueel','De gang was te smal','De rovers braken ze']},a:1,
+  w:{fr:"Essieux sciés, caisses empilées : il fallait les faire passer par le couloir d'accès.",
+     nl:"Assen doorgezaagd, bakken opgestapeld: ze moesten door de toegangsgang passen."}},
+ {q:{fr:"À quel âge Toutânkhamon est-il mort ?",nl:"Op welke leeftijd stierf Toetanchamon?"},
+  o:{fr:['Environ 12 ans','Environ 19 ans','Environ 30 ans'],
+     nl:['Ongeveer 12 jaar','Ongeveer 19 jaar','Ongeveer 30 jaar']},a:1,
+  w:{fr:"Il régna une dizaine d'années après être monté sur le trône vers neuf ans.",
+     nl:"Hij regeerde een tiental jaren nadat hij rond zijn negende de troon besteeg."}},
+ {q:{fr:"Où repose la momie du roi aujourd'hui ?",nl:"Waar rust de mummie van de koning vandaag?"},
+  o:{fr:['Au Grand Musée égyptien','Dans sa tombe, KV62','Au British Museum'],
+     nl:['In het Grand Egyptian Museum','In zijn graf, KV62','In het British Museum']},a:1,
+  w:{fr:"Le trésor a déménagé à Gizeh, mais le corps est resté dans la Vallée des Rois.",
+     nl:"De schat verhuisde naar Gizeh, maar het lichaam bleef in de Vallei der Koningen."}}
+];
+
+/* ---------- textes d'interface ---------- */
+const T = {
+  fr:{
+    kv:'KV62 · Vallée des Rois',
+    title:'Toutânkhamon',
+    tagline:"Quatre chambres, cinq mille trois cent quatre-vingt-dix-huit objets, et dix ans pour les sortir.",
+    hint:'Promenez le doigt pour éclairer',
+    enter:'Entrer',
+    back:'← Retour',
+    navPlan:'La tombe', navChrono:'1922', navQuiz:'Quiz', navCred:'Crédits',
+    planLede:"Le 4 novembre 1922, Howard Carter met au jour une marche taillée dans la roche. Sous elle : la seule sépulture royale égyptienne parvenue jusqu'à nous à peu près intacte. Choisissez une chambre.",
+    objects:'objets', object:'objet',
+    searchPh:'Chercher un objet…',
+    all:'Tout',
+    noRes:'Aucun objet ne correspond.',
+    prev:'← Précédent', next:'Suivant →',
+    zoom:'Toucher pour agrandir', close:'Fermer',
+    fMat:'Matériaux', fCarter:'N° Carter', fJe:'Inventaire', fCh:'Chambre',
+    photo:'Photographie', lic:'Licence', src:'Source',
+    chronoEye:'Chronologie de la fouille',
+    chronoLede:"De la première marche au dernier objet, dix ans de travail dans une tombe de moins de cent dix mètres carrés.",
+    quizLede:'Dix questions sur la tombe et son contenu.',
+    again:'Recommencer',
+    scoreTxt:(a,b)=>`${a} / ${b} bonnes réponses`,
+    scoreStart:'Répondez aux dix questions',
+    credLede:"Toutes les photographies proviennent de Wikimedia Commons. Les clichés de Harry Burton (1922-1925) sont dans le domaine public ; les vues de musée sont sous licence Creative Commons et exigent le crédit de leur auteur, indiqué ci-dessous.",
+    credFoot:"Textes rédigés pour cette application. Photographies : Wikimedia Commons, chargées depuis les serveurs Wikimedia. Une connexion est nécessaire au premier affichage de chaque image.",
+    footNote:"Les photos se chargent depuis Wikimedia Commons. Prévoyez une connexion à la première visite ; ensuite elles restent en cache.",
+    noPhoto:'Photographie indisponible'
+  },
+  nl:{
+    kv:'KV62 · Vallei der Koningen',
+    title:'Toetanchamon',
+    tagline:"Vier kamers, vijfduizend driehonderdachtennegentig voorwerpen, en tien jaar om ze eruit te halen.",
+    hint:'Beweeg je vinger om bij te lichten',
+    enter:'Binnengaan',
+    back:'← Terug',
+    navPlan:'Het graf', navChrono:'1922', navQuiz:'Quiz', navCred:'Credits',
+    planLede:"Op 4 november 1922 legt Howard Carter een in de rots gehouwen trede bloot. Daaronder: het enige Egyptische koningsgraf dat vrijwel ongeschonden tot ons is gekomen. Kies een kamer.",
+    objects:'voorwerpen', object:'voorwerp',
+    searchPh:'Zoek een voorwerp…',
+    all:'Alles',
+    noRes:'Geen voorwerp gevonden.',
+    prev:'← Vorige', next:'Volgende →',
+    zoom:'Tik om te vergroten', close:'Sluiten',
+    fMat:'Materialen', fCarter:'Carter-nr.', fJe:'Inventaris', fCh:'Kamer',
+    photo:'Foto', lic:'Licentie', src:'Bron',
+    chronoEye:'Chronologie van de opgraving',
+    chronoLede:"Van de eerste trede tot het laatste voorwerp: tien jaar werk in een graf van nog geen honderdtien vierkante meter.",
+    quizLede:'Tien vragen over het graf en zijn inhoud.',
+    again:'Opnieuw',
+    scoreTxt:(a,b)=>`${a} / ${b} juist`,
+    scoreStart:'Beantwoord de tien vragen',
+    credLede:"Alle foto's komen van Wikimedia Commons. De opnamen van Harry Burton (1922-1925) zijn publiek domein; de museumfoto's staan onder een Creative Commons-licentie en vereisen naamsvermelding van de maker, hieronder aangegeven.",
+    credFoot:"Teksten geschreven voor deze applicatie. Foto's: Wikimedia Commons, geladen vanaf de Wikimedia-servers. Bij de eerste weergave van elke afbeelding is een verbinding nodig.",
+    footNote:"De foto's laden vanaf Wikimedia Commons. Zorg voor een verbinding bij het eerste bezoek; daarna blijven ze in de cache.",
+    noPhoto:'Foto niet beschikbaar'
+  }
+};
+
+/* =====================================================================
+   ÉTAT
+   ===================================================================== */
+let lang = (localStorage.getItem('kv62-lang')) ||
+           ((navigator.language||'fr').toLowerCase().startsWith('nl') ? 'nl' : 'fr');
+let curCh = null, curObj = null, curImg = 0, matFilter = 'all', query = '';
+const answers = {};
+
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const t  = k => T[lang][k];
+
+/* ---------- image avec repli en cascade ---------- */
+function setImg(el, files, alt, noPlaceholder){
+  let i = 0;
+  el.alt = alt || '';
+  const box = el.parentElement;
+  const tryNext = () => {
+    if (i >= files.length){
+      el.removeAttribute('src');
+      el.style.display = 'none';
+      if (!noPlaceholder && box && !box.querySelector('.failmsg')){
+        box.classList.add('fail');
+        const s = document.createElement('span');
+        s.className = 'failmsg';
+        s.textContent = t('noPhoto');
+        box.appendChild(s);
+      }
+      return;
+    }
+    el.src = F(files[i++], 1100);
+  };
+  el.onerror = tryNext;
+  el.onload = () => {
+    el.style.display = '';
+    if (box){
+      box.classList.remove('fail');
+      const m = box.querySelector('.failmsg');
+      if (m) m.remove();
+    }
+  };
+  tryNext();
+}
+
+/* =====================================================================
+   TORCHE (écran d'entrée)
+   ===================================================================== */
+(function torch(){
+  const s = $('#seuil'), veil = $('#veil'), glow = $('#glow');
+  const move = (x, y) => {
+    const r = s.getBoundingClientRect();
+    const px = ((x - r.left) / r.width * 100).toFixed(1) + '%';
+    const py = ((y - r.top) / r.height * 100).toFixed(1) + '%';
+    veil.style.setProperty('--tx', px); veil.style.setProperty('--ty', py);
+    glow.style.setProperty('--tx', px); glow.style.setProperty('--ty', py);
+  };
+  s.addEventListener('pointermove', e => move(e.clientX, e.clientY));
+  s.addEventListener('touchmove', e => {
+    if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+  }, {passive:true});
+  setImg($('#seuilPhoto'), [
+    'Burton Tutankhamun tomb photographs 1 009.jpg',
+    'The Moment Carter Opens the Shrine.jpg',
+    'Howard Carter in the King Tutankhamen\u2019s tomb.jpg'
+  ], 'KV62', true);
+})();
+
+/* =====================================================================
+   NAVIGATION
+   ===================================================================== */
+function show(id){
+  $$('.screen, #seuil').forEach(s => s.classList.remove('on'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('on');
+  $('#tabs').classList.toggle('hide', id === 'seuil');
+  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.go === id)));
+  window.scrollTo(0,0);
+}
+
+$('#enterBtn').addEventListener('click', () => { renderPlan(); show('plan'); });
+$$('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.go;
+  if (g === 'plan') renderPlan();
+  if (g === 'chrono') renderChrono();
+  if (g === 'quiz') renderQuiz();
+  if (g === 'credits') renderCredits();
+  show(g);
+}));
+
+/* =====================================================================
+   LANGUE
+   ===================================================================== */
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$('[data-t]').forEach(el => {
+    const v = T[lang][el.dataset.t];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  $$('.lang button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#q').placeholder = t('searchPh');
+  localStorage.setItem('kv62-lang', lang);
+  // re-rendu des vues actives
+  renderPlan();
+  if (curCh) renderChamber(curCh);
+  if (curObj) renderObj(curObj, curImg);
+  renderChrono(); renderQuiz(true); renderCredits();
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang; applyLang();
+}));
+
+/* =====================================================================
+   PLAN
+   ===================================================================== */
+function renderPlan(){
+  const host = $('#chambers');
+  host.innerHTML = '';
+  CHAMBERS.forEach(c => {
+    const n = OBJ.filter(o => o.ch === c.id).length;
+    const b = document.createElement('button');
+    b.className = 'chamber';
+    b.innerHTML =
+      `<span class="ph"><img alt=""></span>
+       <span class="cap">
+         <h2 class="disp">${c.name[lang]}</h2>
+         <span class="cnt">${n} ${n > 1 ? t('objects') : t('object')}</span>
+       </span>
+       <span class="txt">${c.lede[lang].split('.')[0]}.</span>`;
+    setImg(b.querySelector('img'), [c.cover].concat(
+      OBJ.filter(o => o.ch === c.id).flatMap(o => o.imgs.map(i => i.f)).slice(0,3)
+    ), c.name[lang]);
+    b.addEventListener('click', () => { renderChamber(c.id); show('chambre'); });
+    host.appendChild(b);
+  });
+}
+
+/* =====================================================================
+   CHAMBRE
+   ===================================================================== */
+function renderChamber(id){
+  curCh = id;
+  const c = CHAMBERS.find(x => x.id === id);
+  $('#chTitle').textContent = c.name[lang];
+  $('#chLede').textContent = c.lede[lang];
+
+  // filtres matériaux présents dans cette chambre
+  const inCh = OBJ.filter(o => o.ch === id);
+  const present = [...new Set(inCh.flatMap(o => o.mats))];
+  const mats = $('#mats');
+  mats.innerHTML = '';
+  const mk = (key, label) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = label;
+    b.setAttribute('aria-pressed', String(matFilter === key));
+    b.addEventListener('click', () => { matFilter = key; renderChamber(id); });
+    mats.appendChild(b);
+  };
+  mk('all', t('all'));
+  present.forEach(m => mk(m, MATS[m][lang]));
+
+  $('#q').value = query;
+  drawGrid();
+}
+
+function drawGrid(){
+  const host = $('#objGrid');
+  host.innerHTML = '';
+  const qn = query.trim().toLowerCase();
+  const list = OBJ.filter(o =>
+    o.ch === curCh &&
+    (matFilter === 'all' || o.mats.includes(matFilter)) &&
+    (!qn || (o.name[lang] + ' ' + o.sub[lang] + ' ' + o.desc[lang]).toLowerCase().includes(qn))
+  );
+  $('#noRes').hidden = list.length > 0;
+  list.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'card';
+    b.innerHTML =
+      `<span class="ph"><img alt="" loading="lazy"></span>
+       <span class="lab"><h3 class="disp">${o.name[lang]}</h3>
+       <span class="mat">${o.mats.map(m => MATS[m][lang]).join(' · ')}</span></span>`;
+    setImg(b.querySelector('img'), o.imgs.map(i => i.f), o.name[lang]);
+    b.addEventListener('click', () => { renderObj(o.id, 0); show('objet'); });
+    host.appendChild(b);
+  });
+}
+
+$('#q').addEventListener('input', e => { query = e.target.value; drawGrid(); });
+
+/* =====================================================================
+   FICHE OBJET
+   ===================================================================== */
+function renderObj(id, idx){
+  curObj = id; curImg = idx || 0;
+  const o = OBJ.find(x => x.id === id);
+  const c = CHAMBERS.find(x => x.id === o.ch);
+
+  $('#objTop').textContent = c.name[lang];
+  $('#objName').textContent = o.name[lang];
+  $('#objSub').textContent  = o.sub[lang];
+  $('#objDesc').textContent = o.desc[lang];
+
+  const img = o.imgs[curImg];
+  setImg($('#objImg'), [img.f].concat(o.imgs.map(i => i.f)), o.name[lang]);
+
+  // pastilles de galerie
+  const dots = $('#objDots'); dots.innerHTML = '';
+  if (o.imgs.length > 1) o.imgs.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.setAttribute('aria-pressed', String(i === curImg));
+    d.setAttribute('aria-label', 'Photo ' + (i+1));
+    d.addEventListener('click', () => renderObj(id, i));
+    dots.appendChild(d);
+  });
+
+  // fiche technique
+  const facts = $('#objFacts'); facts.innerHTML = '';
+  const row = (k, v) => {
+    if (!v) return;
+    const d = document.createElement('div'); d.className = 'fact';
+    d.innerHTML = `<dt>${k}</dt><dd>${v}</dd>`;
+    facts.appendChild(d);
+  };
+  row(t('fMat'), o.mats.map(m => MATS[m][lang]).join(' · '));
+  row(t('fCarter'), o.carter);
+  row(t('fJe'), o.je);
+  row(t('fCh'), c.name[lang]);
+
+  $('#objCredit').innerHTML =
+    `${t('photo')} : ${img.by} — ${LIC[img.lic][lang]}<br>` +
+    `${t('src')} : <a href="${PAGE(img.f)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+
+  // navigation entre objets de la chambre
+  const sibs = OBJ.filter(x => x.ch === o.ch);
+  const pos = sibs.findIndex(x => x.id === id);
+  $('#prevObj').disabled = pos <= 0;
+  $('#nextObj').disabled = pos >= sibs.length - 1;
+  $('#prevObj').onclick = () => { if (pos > 0) renderObj(sibs[pos-1].id, 0); };
+  $('#nextObj').onclick = () => { if (pos < sibs.length-1) renderObj(sibs[pos+1].id, 0); };
+  $('#objBack').onclick = () => { renderChamber(o.ch); show('chambre'); };
+}
+
+/* ---------- loupe ---------- */
+$('#objImg').addEventListener('click', () => {
+  const src = $('#objImg').getAttribute('src');
+  if (!src) return;
+  $('#lbImg').src = src.replace(/width=\d+/, 'width=1800');
+  $('#lb').classList.add('on');
+});
+$('#lbClose').addEventListener('click', () => $('#lb').classList.remove('on'));
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') $('#lb').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lb').classList.remove('on'); });
+
+/* =====================================================================
+   CHRONOLOGIE
+   ===================================================================== */
+function renderChrono(){
+  const host = $('#tl'); host.innerHTML = '';
+  TL.forEach(e => {
+    const d = document.createElement('article');
+    d.className = 'ev' + (e.key ? ' key' : '');
+    d.innerHTML =
+      `<div class="date">${e.d[lang]}</div>
+       <h3 class="disp">${e.t[lang]}</h3>
+       <p>${e.p[lang]}</p>
+       <div class="ph"><img alt="" loading="lazy"></div>`;
+    setImg(d.querySelector('img'), [e.img], e.t[lang]);
+    host.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   QUIZ
+   ===================================================================== */
+function renderQuiz(keep){
+  if (!keep) { /* conserve les réponses au changement de langue */ }
+  const host = $('#qList'); host.innerHTML = '';
+  QUIZ.forEach((item, n) => {
+    const box = document.createElement('div');
+    box.className = 'q' + (answers[n] !== undefined ? ' done' : '');
+    box.innerHTML = `<div class="num">${String(n+1).padStart(2,'0')} / ${String(QUIZ.length).padStart(2,'0')}</div>
+                     <h3>${item.q[lang]}</h3>`;
+    item.o[lang].forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt'; b.textContent = opt;
+      if (answers[n] !== undefined){
+        if (i === item.a) b.classList.add('good');
+        else if (i === answers[n]) b.classList.add('bad');
+        b.disabled = true;
+      } else {
+        b.addEventListener('click', () => { answers[n] = i; renderQuiz(true); });
+      }
+      box.appendChild(b);
+    });
+    const w = document.createElement('p');
+    w.className = 'why'; w.textContent = item.w[lang];
+    box.appendChild(w);
+    host.appendChild(box);
+  });
+  const done = Object.keys(answers).length;
+  const good = Object.keys(answers).filter(k => answers[k] === QUIZ[k].a).length;
+  $('#score').textContent = done ? t('scoreTxt')(good, done) : t('scoreStart');
+}
+$('#resetQuiz').addEventListener('click', () => {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  renderQuiz(true); window.scrollTo(0,0);
+});
+
+/* =====================================================================
+   CRÉDITS
+   ===================================================================== */
+function renderCredits(){
+  const host = $('#credList'); host.innerHTML = '';
+  const seen = new Set();
+  const all = [];
+  OBJ.forEach(o => o.imgs.forEach(i => all.push(i)));
+  TL.forEach(e => all.push({f:e.img, by:'Harry Burton / Wikimedia Commons', lic:'pd'}));
+  all.forEach(i => {
+    if (seen.has(i.f)) return;
+    seen.add(i.f);
+    const d = document.createElement('div');
+    d.className = 'cr';
+    d.innerHTML = `<b>${i.f.replace(/\.(jpg|png|tif)$/i,'')}</b>
+      <span>${i.by} — ${LIC[i.lic][lang]}</span>
+      <a href="${PAGE(i.f)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+    host.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   DÉMARRAGE
+   ===================================================================== */
+applyLang();
+renderPlan();
+
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () =>
+    navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
